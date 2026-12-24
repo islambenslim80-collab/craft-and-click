@@ -149,6 +149,73 @@
     .assistant-result-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
     .copyright-note { margin-top: 17px; padding: 14px; border-inline-start: 3px solid var(--coral); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 12px; line-height: 1.8; }
     .copyright-note strong { color: var(--ink); }
+    .account-button { max-width: 145px; }
+    dialog { width: min(92vw, 470px); max-height: 90vh; overflow-y: auto; margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+    dialog::backdrop { background: #10211d80; backdrop-filter: blur(5px); }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 20px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { margin: 0; font-size: 22px; }
+    .dialog-close { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 17px 20px 0; }
+    .auth-tab { min-height: 43px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); color: var(--muted); cursor: pointer; }
+    .auth-tab[aria-selected="true"] { border-color: var(--brand); background: var(--brand); color: #fff; }
+    .auth-form { display: grid; gap: 12px; padding: 14px 20px 20px; }
+    .auth-form[hidden] { display: none; }
+    .auth-note { margin: 0; padding: 11px 12px; border-radius: 10px; background: var(--soft); color: var(--muted); font-size: 12px; }
+    .profile-summary { display: none; align-items: center; justify-content: space-between; gap: 12px; margin: 0 20px 18px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--soft); }
+    .profile-summary.show { display: flex; }
+    .daily-tip { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 13px; margin: 26px 0 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+    .daily-tip-number { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--accent); color: var(--brand-deep); font: 700 12px Arial, sans-serif; }
+    .daily-tip strong { display: block; margin-bottom: 2px; }
+    .daily-tip p { margin: 0; color: var(--muted); font-size: 14px; }
+    .daily-tip button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; }
+    .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .article-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: var(--surface); }
+    .article-cover { min-height: 140px; display: grid; align-content: end; padding: 17px; background: linear-gradient(145deg, #d9e6ce, #edf1df); color: #294436; }
+    .article-card:nth-child(3n+2) .article-cover { background: linear-gradient(145deg, #ded8e9, #efeaf5); color: #443a5d; }
+    .article-card:nth-child(3n+3) .article-cover { background: linear-gradient(145deg, #c4dbe0, #e4eff1); color: #28454a; }
+    .article-cover span { width: fit-content; margin-bottom: 7px; padding: 4px 9px; border-radius: 20px; background: #ffffff99; font-size: 11px; }
+    .article-cover h3 { margin: 0; font-size: 20px; line-height: 1.35; }
+    .article-body { display: flex; flex: 1; flex-direction: column; padding: 17px; }
+    .article-body p { margin-bottom: 15px; color: var(--muted); font-size: 14px; }
+    .article-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; color: var(--muted); font-size: 12px; }
+    .article-read { border: 0; background: transparent; color: var(--brand); font-weight: 700; cursor: pointer; }
+    .article-detail { max-width: 680px; }
+    .article-detail-body { padding: 20px; }
+    .article-detail-body p { color: var(--muted); }
+    .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .course-card { display: flex; flex-direction: column; min-height: 285px; padding: 21px; border: 1px solid var(--line); border-radius: 19px; background: var(--surface); }
+    .course-level { width: fit-content; margin-bottom: 17px; padding: 4px 10px; border-radius: 20px; background: var(--soft); color: var(--brand); font-size: 11px; }
+    .course-card h3 { margin-bottom: 8px; font-size: 20px; }
+    .course-card p { color: var(--muted); font-size: 14px; }
+    .course-lessons { display: grid; gap: 6px; margin: 8px 0 17px; color: var(--muted); font-size: 12px; }
+    .course-card .button { margin-top: auto; }
+    .course-progress { margin-top: 12px; }
+    .course-progress-track { height: 7px; overflow: hidden; border-radius: 20px; background: var(--soft); }
+    .course-progress-bar { height: 100%; border-radius: 20px; background: var(--brand); }
+    .store-section { background: var(--surface); }
+    .store-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .store-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .product-card { overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: var(--bg); }
+    .product-cover { min-height: 190px; display: grid; place-items: center; position: relative; overflow: hidden; background: #dce8d4; color: var(--brand-deep); }
+    .product-card:nth-child(3n+2) .product-cover { background: #ded8e9; color: #443a5d; }
+    .product-card:nth-child(3n+3) .product-cover { background: #edcfc0; color: #5a4034; }
+    .product-cover::before { position: absolute; width: 160px; height: 160px; border: 1px solid currentColor; border-radius: 50%; opacity: .12; content: ""; box-shadow: 0 0 0 24px currentColor, 0 0 0 48px currentColor; }
+    .product-cover img { position: relative; z-index: 1; width: 100%; height: 190px; object-fit: cover; }
+    .product-mark { position: relative; z-index: 1; max-width: 180px; font-size: 25px; line-height: 1.25; text-align: center; }
+    .product-type { position: absolute; z-index: 2; top: 12px; inset-inline-start: 12px; padding: 4px 9px; border-radius: 20px; background: #ffffffcc; color: #294436; font-size: 11px; }
+    .product-body { display: grid; gap: 8px; padding: 17px; }
+    .product-body h3 { margin: 0; font-size: 18px; }
+    .product-body p { min-height: 48px; margin: 0; color: var(--muted); font-size: 13px; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 5px; }
+    .product-price { color: var(--brand); font-size: 18px; font-weight: 800; }
+    .product-bottom .button { min-height: 40px; padding-inline: 13px; font-size: 13px; }
+    .seller-form { display: grid; gap: 12px; padding: 18px 20px 20px; }
+    .seller-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .seller-grid .field-full { grid-column: 1 / -1; }
+    .seller-list { display: grid; gap: 8px; margin: 0 20px 18px; }
+    .seller-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--soft); font-size: 13px; }
+    .seller-item button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: #a54c3f; cursor: pointer; }
+    .nav-account { display: none; }
     .about-band { padding: 39px 44px; border-radius: 25px; background: var(--brand-deep); color: #fff; }
     .about-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 38px; }
     .about-band .section-kicker { color: var(--accent); }
@@ -233,6 +300,15 @@
       .about-band { padding: 32px; }
       .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    @media (max-width: 980px) {
+      .menu-toggle { display: grid; }
+      .header-actions > .account-button { display: none; }
+      .nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 16px 16px; border-bottom: 1px solid var(--line); background: var(--bg); }
+      .nav.open { display: grid; }
+      .nav a { padding: 11px 5px; border-bottom: 1px solid var(--line); }
+      .nav a:last-child { border: 0; }
+      .nav-account { display: block; width: 100%; min-height: 43px; margin-top: 6px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); }
+    }
     @media (max-width: 680px) {
       body { font-size: 16px; }
       .container { width: min(100% - 32px, 520px); }
@@ -274,6 +350,12 @@
       .assistant-fields .field-full { grid-column: auto; }
       .assistant-result { min-height: 300px; }
       .assistant-output { min-height: 310px; }
+      .article-grid, .course-grid { grid-template-columns: 1fr; }
+      .store-grid { grid-template-columns: 1fr; }
+      .seller-grid { grid-template-columns: 1fr; }
+      .seller-grid .field-full { grid-column: auto; }
+      .daily-tip { grid-template-columns: auto 1fr; }
+      .daily-tip button { grid-column: 2; justify-self: start; }
       .journal-tools { align-items: stretch; flex-direction: column; }
       .search-box { width: 100%; }
       .post-grid { grid-template-columns: 1fr; }
@@ -309,10 +391,15 @@
         <a href="#services">خدماتنا</a>
         <a href="#about">من نحن</a>
         <a href="#assistant">مساعد المحتوى</a>
+        <a href="#store">المتجر</a>
+        <a href="#articles">المقالات</a>
+        <a href="#courses">الدورات</a>
         <a href="#journal">أفكار وإلهام</a>
         <a href="#contact">تواصل معنا</a>
+        <button class="nav-account" id="navAccountOpen" type="button">دخول / إنشاء حساب</button>
       </nav>
       <div class="header-actions">
+        <button class="button button-light button-small account-button" id="accountOpen" type="button">دخول / حساب</button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن" title="تبديل المظهر">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         </button>
@@ -458,6 +545,60 @@
       </div>
     </section>
 
+    <section class="section" id="daily">
+      <div class="container">
+        <div class="daily-tip reveal" role="status">
+          <span class="daily-tip-number" id="tipDay">اليوم</span>
+          <div><strong id="tipTitle">نصيحة اليوم</strong><p id="tipText">خصّص عشر دقائق لتحديث مهاراتك الرقمية من مصدر موثوق.</p></div>
+          <button id="nextTip" type="button" aria-label="عرض نصيحة أخرى">↻</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section store-section" id="store">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">منتجات صُممت لتصنع فرقًا</p>
+            <h2>المتجر الإبداعي الرقمي</h2>
+            <p class="section-desc">تصاميم، قوالب، دفاتر، وحلول جاهزة — مع إمكانية إضافة أعمالك الرقمية الخاصة.</p>
+          </div>
+        </div>
+        <div class="store-toolbar">
+          <div class="filters" id="storeFilters" aria-label="تصفية منتجات المتجر"></div>
+          <button class="button button-small" id="sellerOpen" type="button">رفع منتج للبيع</button>
+        </div>
+        <div class="store-grid" id="storeGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">مكتبة معرفية تتجدد</p>
+            <h2>مقالات في التطورات والوعي</h2>
+            <p class="section-desc">قراءات عربية مبسطة في البيئة والصناعة والمجتمع والثقافة والاقتصاد والتقنية والتعليم والاقتصاد الرقمي.</p>
+          </div>
+          <div class="filters" id="articleFilters" aria-label="تصفية المقالات"></div>
+        </div>
+        <div class="article-grid" id="articleGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section assistant" id="courses">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">تعلّم بخطوات عملية</p>
+            <h2>دورات للمهارات التي تحتاجها جامعتك ومشروعك</h2>
+            <p class="section-desc">مسارات قصيرة قابلة للتقدم على هذا الجهاز، لا شهادات رسمية ولا محتوى مدفوع مخفي.</p>
+          </div>
+        </div>
+        <div class="course-grid" id="courseGrid"></div>
+      </div>
+    </section>
+
     <section class="section journal" id="journal">
       <div class="container">
         <div class="section-heading reveal">
@@ -538,6 +679,51 @@
     </section>
   </main>
 
+  <dialog id="sellerDialog" aria-labelledby="sellerTitle">
+    <div class="dialog-head"><h2 id="sellerTitle">لوحة رفع المنتجات</h2><button class="dialog-close" type="button" data-close-dialog aria-label="إغلاق">×</button></div>
+    <form class="seller-form" id="sellerForm">
+      <p class="auth-note">هذه نسخة رفع وفهرسة داخل المتصفح. الملفات تبقى على جهازك ولا تتوفر لمستخدم آخر ما لم تُرفعها لاحقًا إلى خدمة استضافة آمنة.</p>
+      <div class="seller-grid">
+        <div class="field field-full"><label for="productName">اسم المنتج</label><input id="productName" maxlength="100" required placeholder="مثال: قالب خطة محتوى"></div>
+        <div class="field"><label for="productCategory">الفئة</label><select id="productCategory"><option>تصاميم</option><option>قوالب</option><option>دفاتر</option><option>ملابس وتصاميم</option><option>فوتوغرافيا</option><option>إنفوغراف</option><option>دورات وملفات تعلم</option></select></div>
+        <div class="field"><label for="productType">نوع التسليم</label><select id="productType"><option>رقمي — تنزيل ملف</option><option>طلب وتصميم حسب الطلب</option><option>مادي — شحن بعد التأكيد</option></select></div>
+        <div class="field field-full"><label for="productPrice">السعر بالدينار المغربي (MAD)</label><input id="productPrice" type="number" min="0" step="0.01" required placeholder="0"></div>
+        <div class="field field-full"><label for="productDescription">وصف مختصر</label><textarea id="productDescription" maxlength="300" required placeholder="اذكر ما يتضمنه المنتج وشروط الاستخدام"></textarea></div>
+        <div class="field field-full"><label for="productImage">صورة العرض (اختياري)</label><input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"></div>
+        <div class="field field-full"><label for="productFile">ملف المنتج الرقمي (اختياري)</label><input id="productFile" type="file"></div>
+      </div>
+      <button class="button" type="submit">حفظ ونشر المنتج</button>
+    </form>
+    <div class="seller-list" id="sellerList"></div>
+  </dialog>
+
+  <dialog id="accountDialog" aria-labelledby="accountTitle">
+    <div class="dialog-head"><h2 id="accountTitle">حسابي</h2><button class="dialog-close" type="button" data-close-dialog aria-label="إغلاق">×</button></div>
+    <div class="profile-summary" id="profileSummary"><div><strong id="profileName"></strong><br><small id="profileEmail"></small></div><button class="button button-light button-small" id="logoutButton" type="button">تسجيل الخروج</button></div>
+    <div class="auth-tabs" id="authTabs" role="tablist" aria-label="خيارات الحساب">
+      <button class="auth-tab" type="button" role="tab" aria-selected="true" data-auth-tab="login">تسجيل الدخول</button>
+      <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="signup">إنشاء حساب</button>
+    </div>
+    <form class="auth-form" id="loginForm">
+      <div class="field"><label for="loginEmail">البريد الإلكتروني</label><input id="loginEmail" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="loginPassword">كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="6" required></div>
+      <p class="auth-note">هذه النسخة تحفظ الحساب المحلي فقط على هذا الجهاز، وليست تسجيل دخول حقيقي عبر خادم آمن.</p>
+      <button class="button" type="submit">دخول</button>
+    </form>
+    <form class="auth-form" id="signupForm" hidden>
+      <div class="field"><label for="signupName">الاسم الكامل</label><input id="signupName" autocomplete="name" maxlength="100" required></div>
+      <div class="field"><label for="signupEmail">البريد الإلكتروني</label><input id="signupEmail" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="signupPassword">كلمة مرور جديدة</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="6" required></div>
+      <p class="auth-note">لا تنشئ كلمة مرور مستخدمة في مواقعك الأخرى؛ حساب هذه النسخة تجريبي ومحلي ولا يزامن مع خادم.</p>
+      <button class="button" type="submit">إنشاء حساب</button>
+    </form>
+  </dialog>
+
+  <dialog id="articleDialog" class="article-detail" aria-labelledby="articleDialogTitle">
+    <div class="dialog-head"><h2 id="articleDialogTitle">المقال</h2><button class="dialog-close" type="button" data-close-dialog aria-label="إغلاق">×</button></div>
+    <div class="article-detail-body" id="articleDetailBody"></div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand" href="#home" aria-label="Craft and Click — إلى الأعلى"><span class="brand-mark" aria-hidden="true">C&C</span><span class="brand-name"><strong>Craft and Click</strong><span>Arcana Amplify</span></span></a>
@@ -574,6 +760,42 @@
       { category: "محتوى", title: "كيف تحوّل الفكرة الواحدة إلى سلسلة؟", insight: "الفكرة القوية فيها أكثر من زاوية تستحق الحكي.", tip: "قسّم الموضوع إلى سؤال، وخطوة عملية، ومثال من الواقع.", color: "yellow" },
       { category: "تسويق", title: "ما الذي يجعل الدعوة للتفاعل واضحة؟", insight: "إذا طلبت أشياء كثيرة، غالبًا لن يفعل المتابع أيًا منها.", tip: "اختر خطوة واحدة بسيطة، واطلبها بعبارة مباشرة.", color: "blue" },
       { category: "تصميم", title: "المساحة الفارغة جزء من التصميم", insight: "كل عنصر إضافي ينافس رسالتك على الانتباه.", tip: "اترك حول العنوان مساحة تساعد العين على التركيز.", color: "coral" }
+    ];
+
+    const DAILY_TIPS = [
+      { title: "نصيحة تعلم الصباح", text: "خصص 20 دقيقة لتعلم مهارة عملية، وسجّل ما فهمته بكلماتك دون نسخ نصوص مصدرها." },
+      { title: "نصيحة بيئية", text: "قلل استهلاك الورق والطاقة، وفصل الأجهزة بعد الاستخدام، واستخدم الخدمة الرقمية فقط عند الحاجة." },
+      { title: "نصيحة تقنية", text: "حدّث هاتفك وبرامجك، فعّل المصادقة بخطوتين، ولا تضغط روابط غير متوقعة." },
+      { title: "نصيحة إعلامية", text: "قبل مشاركة خبر، افتح المصدر الأصلي وتأكد من التاريخ والجهة ومن وجود مصادر مستقلة." },
+      { title: "نصيحة تسويقية", text: "اختر عرضًا واحدًا واضحًا للجمهور، ولا تدع المظهر البصري يطغى على قيمة الحملة." },
+      { title: "نصيحة مجتمعية", text: "سلّط الضوء على مبادرة قريبة منك، وتأكد من بياناتها وسلامة المشاركين قبل الدعوة للتطوع." },
+      { title: "نصيحة ثقافية", text: "اقرأ من مصادر متنوعة، وسجّل الفرق بين الحقائق والآراء والافتراضات." }
+    ];
+
+    const ARTICLES = [
+      { category: "البيئة", date: "تحديث يومي", title: "كيف تتحول المبادرات الخضراء إلى أثر قابل للقياس؟", summary: "شرح مبسط لمؤشرات استخدام الطاقة والمياه والهدر، وكيفية توثيق التقدم دون مبالغة.", body: "التحول البيئي يبدأ بتحديد ما نريد تحسينه وقياسه من مصدر موثوق. تتضمن المؤشرات استخدام الكهرباء والماء وكمية النفايات والنقل. من المفيد تحديد خط أساس، ثم مقارنة التغييرات على فترات متساوية. تجنب عرض الأثر قبل التحقق، واذكر حدود القياس وأي افتراضات. إذا كانت الحملة تطوعية، فاشرح كيفية جمع البيانات وحماية خصوصية المشاركين." },
+      { category: "الصناعة", date: "سلسلة التطور", title: "ما أهمية التحول الرقمي في المصانع؟", summary: "نظرة على التشغيل الآلي وتحليل البيانات والصيانة التنبؤية دون الخلط بينها وبين الأتمتة الكاملة.", body: "التحول الرقمي الصناعي لا يعني استبدال العاملين آليًا فقط؛ بل تحسين المعلومات ودقة التشغيل والصيانة. تبدأ الشركات الصغيرة عادة بربط البيانات وتوثيق العمليات وفحص نقاط الخلل. الصيانة التنبؤية تحلل الأعطال المتوقعة، لكن تحتاج بيانات موثوقة وتقييمًا بشريًا. راجع مخاطر السلامة والأمن السيبراني والاعتماد على مزوّد واحد قبل التطبيق." },
+      { category: "المجتمع", date: "قراءة عامة", title: "كيف نبني مجتمعًا أكثر اعتمادًا على المعرفة؟", summary: "أفكار عملية لتعزيز التعلّم المشترك والبحث المحلي وحوار الفئات المتنوعة.", body: "المجتمع القائم على المعرفة يحتاج إلى وصول متساوٍ للمعلومات ولأدوات التحقق والتعلم المفتوح. يمكن للحملات المحلية تنظيم ورش مبسطة، وإتاحة المراجع، وتشجيع المشاركين على طرح الأسئلة. قيّم نجاح المبادرة بعدد التعلّمات المفيدة، وجودة النقاش، واستمرار المشاركة؛ وليس بعدد الظهور فقط." },
+      { category: "الثقافة", date: "محتوى ثقافي", title: "لماذا يملك حفظ التراث الرقمي أهمية؟", summary: "أدوار الأرشفة واللغة والتصوير في الحفاظ على الخبرات والقصص المعاصرة والقادمة.", body: "التراث ليس الملاحظات القديمة فقط، بل طرق العيش واللغة والحرف والذكريات المحلية. عند رقمنة المواد، سجل المصدر والحالة والموافقة وتواريخ الاستخدام. استخدم أوصافًا واضحة للصور والأصوات، واختر صيغة ملف قابلة للنقل. لا تنشر صور أشخاص أو مواقع حساسة دون إذن، وتحقق من حقوق النسخ والتوزيع." },
+      { category: "التقنية", date: "موجز تقني", title: "كيف تقرأ تحديثًا رقميًا قبل اعتماده؟", summary: "خطوات مبسطة لفهم جديد الميزات ومخاطر الأمان واحتياج التوافق.", body: "ابدأ بملاحظة عنوان التحديث وما إذا كان إصلاحًا آمنًا أو ميزة كبيرة أو تغييرًا للبيانات. راجع التوافق مع نظامك ونسخك الاحتياطية، ثم اختبر التحديث على نطاق صغير إن أمكن. لا تعتمد على وعود المزود وحدها؛ اقرأ سجل التغييرات والمراجع التقنية وتواريخ الإصدار، واختبر الأثر في بيئة مماثلة." },
+      { category: "التعليم", date: "تعلّم مهني", title: "طريقة تعلم تدمج الجامعة بالسوق", summary: "كيف تبني مهارة عملية بمشروع مصغر ومراجعة ومصدر موثوق ونتيجة قابلة للعرض.", body: "اختر سؤالًا مهنيًا محددًا، وابدأ بمشروع صغير تحل به مشكلة حقيقية دون ادعاءات. ادرس المفاهيم ثم طبّقها، ثم اطلب مراجعة من شخص يعرف المجال، ووثّق قرارك ومصدره. أضف كل مشروع إلى ملف عملك مع حدود التجربة والنتيجة، ولا تعتد على الشهادات دون إثبات المهارة." },
+      { category: "الاقتصاد", date: "تحليل مبسط", title: "فهم المؤشرات الاقتصادية من غير تعقيد", summary: "أدوات لتمييز التضخم والنمو والبطالة والقدرة الشرائية، وماذا يعني كل منها عمليًا.", body: "المؤشر الاقتصادي يخبرك عن جانب واحد لا عن الاقتصاد كاملًا. اقرأ تعريف المؤشر ووحدته وفترته ومصدره وأي تعديلات موسمية. عند المقارنة، استخدم الأرقام الحقيقية ونفس الوحدة والفترة قدر الإمكان. لا تستنتج سببًا أو تشخيصًا كاملًا من رقم واحد؛ اجمع اتجاهات متعددة مع معرفة السياق المحلي." },
+      { category: "الإعلام", date: "مهارة صحفية", title: "التحقق من الصورة قبل أن تنتشر", summary: "أسئلة أساسية للعثور على الأصل ومنع نشر صورة قديمة أو من سياق مختلف.", body: "أصل الصورة مهم: ابحث عن نسختها على المجلدات الأقدم، واقرأ الأداة المناسبة للبحث المعكوس، وحاول تحديد المكان والوقت. تحقق من بيانات المنشورة لا كمصدر وحيد، وحاول العثور على صورة ثانية أو شاهد مستقل. احذف الادعاءات التي لا يدعمها السياق، وأضف وصفًا واضحًا للصورة." }
+    ];
+
+    const COURSES = [
+      { id: "marketing", level: "مبتدئ إلى متوسط", title: "أساسيات التسويق الرقمي", description: "من فهم الجمهور إلى عرض قيمة وبناء حملة قابلة للقياس.", lessons: ["الجمهور ووضع المنتج", "المحتوى والقنوات", "القياس والتحسين"], progress: 0 },
+      { id: "ecommerce", level: "مبتدئ", title: "التجارة الإلكترونية", description: "مسار عملي لبناء متجر واضح ومبيعات ومسؤولية لائقة.", lessons: ["اختيار العرض", "الصفحة والتحويل", "اللوجستيات وخدمة العملاء"], progress: 0 },
+      { id: "accounting", level: "جامعي / مهني", title: "مبادئ المحاسبة", description: "إدخال عملي لقوائم الدخل والميزانية والتدفقات الأساسية.", lessons: ["المعادلة المحاسبية", "القيود والتقارير", "قراءة القوائم"], progress: 0 },
+      { id: "journalism", level: "مبتدئ", title: "صحافة رقمية والتحقق", description: "جمع المعلومات والتحقق من المصادر وصياغة قصة دون تشويه.", lessons: ["العناوين والمصادر", "التحقق والتوثيق", "النشر الأخلاقي"], progress: 0 },
+      { id: "financial-media", level: "جامعي", title: "الإعلام المالي", description: "قراءة الأرقام والسوق والنتائج دون خلط الخبر بالرأي.", lessons: ["المؤشرات والتقارير", "قراءة الشركات", "سياق السياسة والاقتصاد"], progress: 0 },
+      { id: "research", level: "جامعي", title: "مهارات البحث العلمي", description: "تشكيل سؤال، البحث، التوثيق، المراجعة، والعرض الأكاديمي.", lessons: ["السؤال والمصادر", "الاقتباس والمراجع", "عرض النتائج"], progress: 0 }
+    ];
+
+    const STARTER_PRODUCTS = [
+      { id: "starter-planner", name: "دفتر تخطيط أسبوعي", category: "دفاتر", type: "رقمي — تنزيل ملف", price: 49, description: "صفحات PDF قابلة للطباعة لتنظيم المهام والأهداف والمراجعة الأسبوعية.", demo: true },
+      { id: "starter-carousel", name: "قالب دوّارة تسويقية", category: "قوالب", type: "رقمي — تنزيل ملف", price: 79, description: "قالب قابل للتعديل لعرض فكرة أو خدمة أو نتيجة في سلسلة شرائح متناسقة.", demo: true },
+      { id: "starter-tshirt", name: "تصميم تيشيرت «اصنع أثرًا»", category: "ملابس وتصاميم", type: "مادي — شحن بعد التأكيد", price: 129, description: "تصميم ملابس قابل للتنفيذ على طلبك مع تأكيد المقاس والألوان وشروط الشحن.", demo: true }
     ];
 
     const SERVICE_ICONS = {
@@ -793,6 +1015,256 @@
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
     }
 
+    let activeArticleCategory = "الكل";
+    function renderArticleFilters() {
+      const categories = ["الكل", ...new Set(ARTICLES.map(article => article.category))];
+      const filterList = $("#articleFilters");
+      filterList.replaceChildren();
+      categories.forEach(category => {
+        const button = element("button", "filter-button", category);
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(category === activeArticleCategory));
+        button.addEventListener("click", () => {
+          activeArticleCategory = category;
+          [...filterList.children].forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+          renderArticles();
+        });
+        filterList.append(button);
+      });
+    }
+
+    function renderArticles() {
+      const grid = $("#articleGrid");
+      grid.replaceChildren();
+      ARTICLES.filter(article => activeArticleCategory === "الكل" || article.category === activeArticleCategory).forEach(article => {
+        const card = element("article", "article-card reveal");
+        const cover = element("div", "article-cover");
+        cover.append(element("span", "", article.category), element("h3", "", article.title));
+        const body = element("div", "article-body");
+        body.append(element("p", "", article.summary));
+        const meta = element("div", "article-meta");
+        meta.append(element("span", "", article.date));
+        const read = element("button", "article-read", "اقرأ المقال");
+        read.type = "button";
+        read.addEventListener("click", () => openArticle(article));
+        meta.append(read);
+        body.append(meta);
+        card.append(cover, body);
+        grid.append(card);
+      });
+    }
+
+    function openArticle(article) {
+      $("#articleDialogTitle").textContent = article.title;
+      const detail = $("#articleDetailBody");
+      detail.replaceChildren();
+      detail.append(element("strong", "", `${article.category} • ${article.date}`));
+      const summary = element("p", "", article.summary);
+      const body = element("p", "", article.body);
+      const sourceNote = element("p", "", "ملاحظة: هذا ملخص افتتاحي للتعلم العام. قبل اعتماد رقم أو قرار، راجع مصدرًا رسميًا حديثًا وتاريخ التقرير.");
+      detail.append(summary, body, sourceNote);
+      $("#articleDialog").showModal();
+    }
+
+    function renderCourses() {
+      const grid = $("#courseGrid");
+      grid.replaceChildren();
+      COURSES.forEach(course => {
+        const progress = Math.max(0, Math.min(100, Number(saved[`course-${course.id}`] || 0)));
+        const card = element("article", "course-card");
+        card.append(element("span", "course-level", course.level), element("h3", "", course.title), element("p", "", course.description));
+        const lessons = element("div", "course-lessons");
+        course.lessons.forEach((lesson, index) => lessons.append(element("span", "", `${index + 1}. ${lesson}`)));
+        card.append(lessons);
+        const progressBox = element("div", "course-progress");
+        const track = element("div", "course-progress-track");
+        track.append(element("div", "course-progress-bar"));
+        track.firstElementChild.style.width = `${progress}%`;
+        progressBox.append(track);
+        card.append(progressBox);
+        const start = element("button", "button button-small", progress ? `متابعة — ${progress}%` : "ابدأ المسار");
+        start.type = "button";
+        start.addEventListener("click", () => {
+          const next = progress >= 100 ? 0 : progress + 25;
+          saved[`course-${course.id}`] = next;
+          storage.write(saved);
+          renderCourses();
+        });
+        card.append(start);
+        grid.append(card);
+      });
+    }
+
+    let tipIndex = new Date().getDate() % DAILY_TIPS.length;
+    function renderDailyTip() {
+      const tip = DAILY_TIPS[tipIndex];
+      $("#tipDay").textContent = `اليوم ${new Date().getDate()}`;
+      $("#tipTitle").textContent = tip.title;
+      $("#tipText").textContent = tip.text;
+    }
+
+    let activeStoreCategory = "الكل";
+    function openProductDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB غير متوفر"));
+        const request = indexedDB.open("craft-and-click-store", 1);
+        request.onupgradeneeded = () => {
+          if (!request.result.objectStoreNames.contains("files")) request.result.createObjectStore("files");
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+    async function storeFile(key, file) {
+      const database = await openProductDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction("files", "readwrite");
+        transaction.objectStore("files").put(file, key);
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+      });
+    }
+    async function readStoredFile(key) {
+      if (!key) return null;
+      const database = await openProductDatabase();
+      return new Promise((resolve, reject) => {
+        const request = database.transaction("files", "readonly").objectStore("files").get(key);
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => reject(request.error);
+      });
+    }
+    async function deleteStoredFile(key) {
+      if (!key) return;
+      const database = await openProductDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction("files", "readwrite");
+        transaction.objectStore("files").delete(key);
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+      });
+    }
+    function customProducts() {
+      return Array.isArray(saved.customProducts) ? saved.customProducts : [];
+    }
+    function allStoreProducts() {
+      return [...STARTER_PRODUCTS, ...customProducts()];
+    }
+    function renderStoreFilters() {
+      const filterList = $("#storeFilters");
+      const categories = ["الكل", ...new Set(allStoreProducts().map(product => product.category))];
+      filterList.replaceChildren();
+      categories.forEach(category => {
+        const button = element("button", "filter-button", category);
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(category === activeStoreCategory));
+        button.addEventListener("click", () => {
+          activeStoreCategory = category;
+          [...filterList.children].forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+          renderStore();
+        });
+        filterList.append(button);
+      });
+    }
+    async function renderStore() {
+      const grid = $("#storeGrid");
+      grid.replaceChildren();
+      const visible = allStoreProducts().filter(product => activeStoreCategory === "الكل" || product.category === activeStoreCategory);
+      if (!visible.length) {
+        grid.append(element("p", "empty-state", "لا توجد منتجات في هذه الفئة بعد."));
+        return;
+      }
+      visible.forEach(product => {
+        const card = element("article", "product-card");
+        const cover = element("div", "product-cover");
+        cover.append(element("span", "product-type", product.type));
+        const mark = element("strong", "product-mark", product.name);
+        cover.append(mark);
+        if (product.imageKey) {
+          readStoredFile(product.imageKey).then(image => {
+            if (!image) return;
+            const url = URL.createObjectURL(image);
+            const img = element("img");
+            img.alt = product.name;
+            img.src = url;
+            mark.remove();
+            cover.append(img);
+          }).catch(() => {});
+        }
+        const body = element("div", "product-body");
+        body.append(element("h3", "", product.name), element("p", "", product.description));
+        const bottom = element("div", "product-bottom");
+        bottom.append(element("strong", "product-price", `${Number(product.price).toLocaleString("ar-MA")} MAD`));
+        const buy = element("a", "button button-small", "طلب الشراء");
+        const message = `أرغب في شراء المنتج «${product.name}» بسعر ${Number(product.price).toLocaleString("ar-MA")} MAD. أرسِل لي تفاصيل الطلب والدفع والتسليم.`;
+        buy.href = SETTINGS.whatsapp
+          ? `https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent(message)}`
+          : `${SETTINGS.instagramMessage}`;
+        buy.target = "_blank";
+        buy.rel = "noopener noreferrer";
+        bottom.append(buy);
+        body.append(bottom);
+        card.append(cover, body);
+        grid.append(card);
+      });
+    }
+    function renderSellerList() {
+      const list = $("#sellerList");
+      list.replaceChildren();
+      const products = customProducts();
+      if (!products.length) {
+        list.append(element("p", "auth-note", "لا توجد منتجات مرفوعة بعد."));
+        return;
+      }
+      products.forEach(product => {
+        const item = element("div", "seller-item");
+        item.append(element("span", "", `${product.name} — ${Number(product.price).toLocaleString("ar-MA")} MAD`));
+        const remove = element("button", "", "×");
+        remove.type = "button";
+        remove.setAttribute("aria-label", `حذف ${product.name}`);
+        remove.addEventListener("click", async () => {
+          saved.customProducts = products.filter(itemProduct => itemProduct.id !== product.id);
+          storage.write(saved);
+          await Promise.all([deleteStoredFile(product.imageKey), deleteStoredFile(product.fileKey)]);
+          renderStoreFilters();
+          renderStore();
+          renderSellerList();
+        });
+        item.append(remove);
+        list.append(item);
+      });
+    }
+
+    async function passwordHash(password) {
+      if (!window.crypto?.subtle) return btoa(password);
+      const bytes = new TextEncoder().encode(password);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    function refreshAccount() {
+      const account = saved.account;
+      const session = saved.session;
+      const summary = $("#profileSummary");
+      const tabs = $("#authTabs");
+      const loginForm = $("#loginForm");
+      const signupForm = $("#signupForm");
+      if (session && account) {
+        summary.classList.add("show");
+        $("#profileName").textContent = session.name;
+        $("#profileEmail").textContent = session.email;
+        tabs.hidden = true;
+        loginForm.hidden = true;
+        signupForm.hidden = true;
+        $("#accountOpen").textContent = "حسابي";
+      } else {
+        summary.classList.remove("show");
+        tabs.hidden = false;
+        loginForm.hidden = false;
+        signupForm.hidden = true;
+        $("#accountOpen").textContent = "دخول / حساب";
+      }
+    }
+
     function contactUrl(message) {
       if (SETTINGS.whatsapp) return `https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent(message)}`;
       return SETTINGS.instagramMessage;
@@ -801,6 +1273,14 @@
     renderServices();
     renderFilters();
     renderPosts();
+    renderArticleFilters();
+    renderArticles();
+    renderCourses();
+    renderDailyTip();
+    renderStoreFilters();
+    renderStore();
+    renderSellerList();
+    refreshAccount();
     const campaignLink = $("#campaignLink");
     function validateCampaignLink() {
       if (!campaignLink.required || !campaignLink.value.trim()) {
@@ -883,6 +1363,104 @@
         $("#menuToggle").setAttribute("aria-expanded", "false");
         $("#menuToggle").setAttribute("aria-label", "فتح القائمة");
       }
+    });
+    $("#accountOpen").addEventListener("click", () => {
+      refreshAccount();
+      $("#accountDialog").showModal();
+    });
+    $("#navAccountOpen").addEventListener("click", () => {
+      $("#navigation").classList.remove("open");
+      $("#menuToggle").setAttribute("aria-expanded", "false");
+      refreshAccount();
+      $("#accountDialog").showModal();
+    });
+    $("#sellerOpen").addEventListener("click", () => {
+      if (!saved.session) {
+        $("#accountDialog").showModal();
+        return;
+      }
+      renderSellerList();
+      $("#sellerDialog").showModal();
+    });
+    document.querySelectorAll("[data-close-dialog]").forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));
+    document.querySelectorAll("dialog").forEach(dialog => dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    }));
+    $("#sellerForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!event.currentTarget.reportValidity()) return;
+      const id = (crypto?.randomUUID ? crypto.randomUUID() : `product-${Date.now()}`);
+      const imageFile = $("#productImage").files[0];
+      const productFile = $("#productFile").files[0];
+      const imageKey = imageFile ? `image-${id}` : null;
+      const fileKey = productFile ? `file-${id}` : null;
+      const product = {
+        id,
+        name: $("#productName").value.trim(),
+        category: $("#productCategory").value,
+        type: $("#productType").value,
+        price: Number($("#productPrice").value),
+        description: $("#productDescription").value.trim(),
+        imageKey,
+        fileKey,
+        owner: saved.session.email
+      };
+      try {
+        if (imageFile) await storeFile(imageKey, imageFile);
+        if (productFile) await storeFile(fileKey, productFile);
+        saved.customProducts = [...customProducts(), product];
+        storage.write(saved);
+        $("#sellerForm").reset();
+        renderStoreFilters();
+        renderStore();
+        renderSellerList();
+      } catch (error) {
+        alert("تعذر حفظ الملف في هذا المتصفح. تحقق من مساحة التخزين أو اختَر ملفًا أصغر.");
+      }
+    });
+    document.querySelectorAll("[data-auth-tab]").forEach(tab => tab.addEventListener("click", () => {
+      document.querySelectorAll("[data-auth-tab]").forEach(item => item.setAttribute("aria-selected", String(item === tab)));
+      const isLogin = tab.dataset.authTab === "login";
+      $("#loginForm").hidden = !isLogin;
+      $("#signupForm").hidden = isLogin;
+    }));
+    $("#signupForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const name = $("#signupName").value.trim();
+      const email = $("#signupEmail").value.trim().toLowerCase();
+      const password = $("#signupPassword").value;
+      const account = { name, email, passwordHash: await passwordHash(password) };
+      saved.account = account;
+      saved.session = { name, email };
+      storage.write(saved);
+      $("#signupForm").reset();
+      refreshAccount();
+    });
+    $("#loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const email = $("#loginEmail").value.trim().toLowerCase();
+      const passwordHashValue = await passwordHash($("#loginPassword").value);
+      const account = saved.account;
+      if (!account || account.email !== email || account.passwordHash !== passwordHashValue) {
+        $("#loginPassword").setCustomValidity("بيانات الدخول غير متطابقة مع الحساب المحلي المحفوظ.");
+        $("#loginPassword").reportValidity();
+        return;
+      }
+      $("#loginPassword").setCustomValidity("");
+      saved.session = { name: account.name, email: account.email };
+      storage.write(saved);
+      $("#loginForm").reset();
+      refreshAccount();
+    });
+    $("#loginPassword").addEventListener("input", () => $("#loginPassword").setCustomValidity(""));
+    $("#logoutButton").addEventListener("click", () => {
+      delete saved.session;
+      storage.write(saved);
+      refreshAccount();
+    });
+    $("#nextTip").addEventListener("click", () => {
+      tipIndex = (tipIndex + 1) % DAILY_TIPS.length;
+      renderDailyTip();
     });
     document.addEventListener("click", event => {
       const serviceLink = event.target.closest("[data-service]");
