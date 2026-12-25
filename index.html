@@ -216,6 +216,8 @@
     .seller-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--soft); font-size: 13px; }
     .seller-item button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: #a54c3f; cursor: pointer; }
     .nav-account { display: none; }
+    .language-picker { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+    .language-picker select { max-width: 125px; min-height: 39px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
     .about-band { padding: 39px 44px; border-radius: 25px; background: var(--brand-deep); color: #fff; }
     .about-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 38px; }
     .about-band .section-kicker { color: var(--accent); }
@@ -308,6 +310,8 @@
       .nav a { padding: 11px 5px; border-bottom: 1px solid var(--line); }
       .nav a:last-child { border: 0; }
       .nav-account { display: block; width: 100%; min-height: 43px; margin-top: 6px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); }
+      .language-picker { justify-content: space-between; padding: 10px 5px; border-bottom: 1px solid var(--line); }
+      .language-picker select { flex: 1; max-width: 190px; }
     }
     @media (max-width: 680px) {
       body { font-size: 16px; }
@@ -396,6 +400,19 @@
         <a href="#courses">الدورات</a>
         <a href="#journal">أفكار وإلهام</a>
         <a href="#contact">تواصل معنا</a>
+        <label class="language-picker" for="languageSelect"><span>لغة المنصة</span>
+          <select id="languageSelect" aria-label="اختيار لغة المنصة">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="de">Deutsch</option>
+            <option value="tr">Türkçe</option>
+            <option value="zh">中文</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </label>
         <button class="nav-account" id="navAccountOpen" type="button">دخول / إنشاء حساب</button>
       </nav>
       <div class="header-actions">
@@ -798,6 +815,228 @@
       { id: "starter-tshirt", name: "تصميم تيشيرت «اصنع أثرًا»", category: "ملابس وتصاميم", type: "مادي — شحن بعد التأكيد", price: 129, description: "تصميم ملابس قابل للتنفيذ على طلبك مع تأكيد المقاس والألوان وشروط الشحن.", demo: true }
     ];
 
+    const LANGUAGES = {
+      ar: { name: "العربية", direction: "rtl", index: -1 },
+      en: { name: "English", direction: "ltr", index: 0 },
+      fr: { name: "Français", direction: "ltr", index: 1 },
+      es: { name: "Español", direction: "ltr", index: 2 },
+      pt: { name: "Português", direction: "ltr", index: 3 },
+      de: { name: "Deutsch", direction: "ltr", index: 4 },
+      tr: { name: "Türkçe", direction: "ltr", index: 5 },
+      zh: { name: "中文", direction: "ltr", index: 6 },
+      hi: { name: "हिन्दी", direction: "ltr", index: 7 }
+    };
+
+    const TRANSLATIONS = {
+      "خدماتنا": ["Our services", "Nos services", "Servicios", "Serviços", "Unsere Leistungen", "Hizmetlerimiz", "我们的服务", "हमारी सेवाएँ"],
+      "من نحن": ["About us", "À propos", "Sobre nosotros", "Sobre nós", "Über uns", "Hakkımızda", "关于我们", "हमारे बारे में"],
+      "مساعد المحتوى": ["Content assistant", "Assistant de contenu", "Asistente de contenido", "Assistente de conteúdo", "Content-Assistent", "İçerik asistanı", "内容助手", "सामग्री सहायक"],
+      "المتجر": ["Shop", "Boutique", "Tienda", "Loja", "Shop", "Mağaza", "商店", "दुकान"],
+      "المقالات": ["Articles", "Articles", "Artículos", "Artigos", "Artikel", "Makaleler", "文章", "लेख"],
+      "الدورات": ["Courses", "Cours", "Cursos", "Cursos", "Kurse", "Kurslar", "课程", "पाठ्यक्रम"],
+      "أفكار وإلهام": ["Ideas & inspiration", "Idées et inspiration", "Ideas e inspiración", "Ideias e inspiração", "Ideen & Inspiration", "Fikirler ve ilham", "灵感与创意", "विचार और प्रेरणा"],
+      "تواصل معنا": ["Contact", "Contact", "Contacto", "Contato", "Kontakt", "İletişim", "联系我们", "संपर्क करें"],
+      "لغة المنصة": ["Site language", "Langue du site", "Idioma del sitio", "Idioma do site", "Seitensprache", "Site dili", "网站语言", "साइट की भाषा"],
+      "اختيار لغة المنصة": ["Choose site language", "Choisir la langue du site", "Elegir idioma del sitio", "Escolher idioma do site", "Seitensprache wählen", "Site dilini seçin", "选择网站语言", "साइट की भाषा चुनें"],
+      "دخول / إنشاء حساب": ["Sign in / Create account", "Connexion / Créer un compte", "Acceder / Crear cuenta", "Entrar / Criar conta", "Anmelden / Konto erstellen", "Giriş / Hesap oluştur", "登录 / 创建账户", "लॉगिन / खाता बनाएँ"],
+      "دخول / حساب": ["Sign in / Account", "Connexion / Compte", "Acceder / Cuenta", "Entrar / Conta", "Anmelden / Konto", "Giriş / Hesap", "登录 / 账户", "लॉगिन / खाता"],
+      "حسابي": ["My account", "Mon compte", "Mi cuenta", "Minha conta", "Mein Konto", "Hesabım", "我的账户", "मेरा खाता"],
+      "تسجيل الخروج": ["Sign out", "Déconnexion", "Cerrar sesión", "Sair", "Abmelden", "Çıkış yap", "退出登录", "लॉग आउट"],
+      "ابدأ مشروعك": ["Start a project", "Démarrer un projet", "Inicia un proyecto", "Inicie um projeto", "Projekt starten", "Proje başlat", "开始项目", "प्रोजेक्ट शुरू करें"],
+      "استوديو إبداعي للنمو الرقمي": ["A creative studio for digital growth", "Studio créatif pour la croissance numérique", "Estudio creativo para crecer en digital", "Estúdio criativo para crescer no digital", "Kreativstudio für digitales Wachstum", "Dijital büyüme için yaratıcı stüdyo", "助力数字成长的创意工作室", "डिजिटल विकास के लिए रचनात्मक स्टूडियो"],
+      "نصنع حضورًا": ["We create a presence", "Nous créons une présence", "Creamos una presencia", "Criamos presença", "Wir schaffen Präsenz", "Görünürlük yaratıyoruz", "打造品牌影响力", "हम प्रभावशाली उपस्थिति बनाते हैं"],
+      "يليق بعلامتك": ["worthy of your brand", "à la hauteur de votre marque", "a la altura de tu marca", "à altura da sua marca", "die zu Ihrer Marke passt", "markanıza yakışan", "契合您品牌的形象", "आपके ब्रांड के अनुरूप"],
+      "من الفكرة إلى النشر، نساعدك تحكي قصة علامتك بتصميم يشدّ الانتباه ومحتوى يقرّبك من جمهورك.": ["From idea to publication, we help tell your brand story with attention-grabbing design and content that connects with your audience.", "De l’idée à la publication, nous racontons votre marque avec un design qui attire et un contenu qui rapproche votre public.", "De la idea a la publicación, contamos la historia de tu marca con diseño atractivo y contenido cercano a tu audiencia.", "Da ideia à publicação, contamos a história da sua marca com design atraente e conteúdo que aproxima seu público.", "Von der Idee bis zur Veröffentlichung erzählen wir Ihre Markengeschichte mit aufmerksamkeitsstarkem Design und relevanten Inhalten.", "Fikirden yayına kadar markanızın hikâyesini dikkat çekici tasarım ve kitlenizle bağ kuran içeriklerle anlatıyoruz.", "从创意到发布，我们用吸引眼球的设计和贴近受众的内容讲述品牌故事。", "विचार से प्रकाशन तक, आकर्षक डिज़ाइन और आपके दर्शकों से जुड़ी सामग्री के साथ ब्रांड की कहानी बताते हैं।"],
+      "خلّنا نبدأ سوا": ["Let's get started", "Commençons ensemble", "Empecemos juntos", "Vamos começar", "Lass uns starten", "Birlikte başlayalım", "一起开始", "आइए शुरू करें"],
+      "اكتشف خدماتنا": ["Explore our services", "Découvrez nos services", "Descubre nuestros servicios", "Conheça nossos serviços", "Unsere Leistungen entdecken", "Hizmetlerimizi keşfedin", "了解我们的服务", "हमारी सेवाएँ देखें"],
+      "أفكار صادقة. تصميم مدروس. أثر يستمر.": ["Honest ideas. Thoughtful design. Lasting impact.", "Des idées sincères. Un design réfléchi. Un impact durable.", "Ideas honestas. Diseño pensado. Impacto duradero.", "Ideias autênticas. Design pensado. Impacto duradouro.", "Ehrliche Ideen. Durchdachtes Design. Nachhaltige Wirkung.", "Samimi fikirler. Özenli tasarım. Kalıcı etki.", "真诚创意，匠心设计，持久影响。", "ईमानदार विचार। विचारपूर्ण डिज़ाइन। स्थायी प्रभाव।"],
+      "كيف نقدر نساعدك؟": ["How can we help?", "Comment pouvons-nous vous aider ?", "¿Cómo podemos ayudarte?", "Como podemos ajudar?", "Wie können wir helfen?", "Nasıl yardımcı olabiliriz?", "我们能如何帮助您？", "हम कैसे मदद कर सकते हैं?"],
+      "كل ما تحتاجه علامتك، بمكان واحد": ["Everything your brand needs, in one place", "Tout ce dont votre marque a besoin, au même endroit", "Todo lo que tu marca necesita, en un solo lugar", "Tudo o que sua marca precisa, em um só lugar", "Alles, was Ihre Marke braucht – an einem Ort", "Markanızın ihtiyaç duyduğu her şey tek yerde", "品牌所需，一站获取", "आपके ब्रांड की हर ज़रूरत, एक जगह"],
+      "خدمات إبداعية مصممة لتقوّي حضورك وتخلي رسالتك توصل بوضوح.": ["Creative services to strengthen your presence and deliver your message clearly.", "Des services créatifs pour renforcer votre présence et transmettre clairement votre message.", "Servicios creativos para fortalecer tu presencia y comunicar tu mensaje con claridad.", "Serviços criativos para fortalecer sua presença e transmitir sua mensagem com clareza.", "Kreative Leistungen für mehr Präsenz und eine klare Botschaft.", "Görünürlüğünüzü güçlendiren ve mesajınızı net ileten yaratıcı hizmetler.", "以创意服务提升影响力，让品牌信息清晰传达。", "रचनात्मक सेवाएँ जो आपकी पहचान मजबूत करें और संदेश स्पष्ट करें।"],
+      "ناقشنا فكرتك": ["Let's discuss your idea", "Parlons de votre idée", "Hablemos de tu idea", "Vamos conversar sobre sua ideia", "Lassen Sie uns über Ihre Idee sprechen", "Fikrinizi konuşalım", "聊聊您的想法", "अपने विचार पर बात करें"],
+      "فكرتك هي البداية": ["Your idea is the beginning", "Votre idée est le début", "Tu idea es el comienzo", "Sua ideia é o começo", "Ihre Idee ist der Anfang", "Fikriniz başlangıçtır", "您的创意是起点", "आपका विचार शुरुआत है"],
+      "نحوّل التفاصيل الصغيرة إلى حضور كبير.": ["We turn small details into a powerful presence.", "Nous transformons les petits détails en une grande présence.", "Convertimos los pequeños detalles en una gran presencia.", "Transformamos pequenos detalhes em uma presença marcante.", "Wir machen aus kleinen Details einen starken Auftritt.", "Küçük ayrıntıları güçlü bir görünürlüğe dönüştürüyoruz.", "让细节成就品牌影响力。", "छोटे विवरणों को प्रभावशाली पहचान में बदलते हैं।"],
+      "مساعد إعداد المحتوى": ["Content planning assistant", "Assistant de planification de contenu", "Asistente de planificación de contenido", "Assistente de planejamento de conteúdo", "Content-Planungsassistent", "İçerik planlama asistanı", "内容策划助手", "सामग्री योजना सहायक"],
+      "من فكرتك إلى مخطط جاهز للإنتاج": ["Turn your idea into a production-ready brief", "De votre idée à un brief prêt à produire", "De tu idea a un plan listo para producir", "Da sua ideia a um briefing pronto para produção", "Von der Idee zum produktionsreifen Briefing", "Fikrinizden üretime hazır bir plana", "将创意转化为可执行方案", "विचार से निर्माण-तैयार योजना तक"],
+      "موضوع الفكرة": ["Topic", "Sujet", "Tema", "Tema", "Thema", "Konu", "主题", "विषय"],
+      "هدف المحتوى": ["Content goal", "Objectif du contenu", "Objetivo del contenido", "Objetivo do conteúdo", "Inhaltsziel", "İçerik hedefi", "内容目标", "सामग्री का उद्देश्य"],
+      "التعلّم ومشاركة المعرفة": ["Learning & sharing knowledge", "Apprentissage et partage des connaissances", "Aprender y compartir conocimiento", "Aprender e compartilhar conhecimento", "Lernen und Wissen teilen", "Öğrenme ve bilgi paylaşımı", "学习与分享知识", "सीखना और ज्ञान साझा करना"],
+      "التعريف بخدمة": ["Promote a service", "Présenter un service", "Presentar un servicio", "Apresentar um serviço", "Eine Dienstleistung vorstellen", "Hizmeti tanıtma", "介绍服务", "सेवा का परिचय"],
+      "التوعية": ["Awareness", "Sensibilisation", "Sensibilización", "Conscientização", "Aufklärung", "Farkındalık", "公益宣传", "जागरूकता"],
+      "دعوة للتطوع": ["Volunteer invitation", "Appel au bénévolat", "Invitación a voluntariado", "Convite ao voluntariado", "Aufruf zum Ehrenamt", "Gönüllülük çağrısı", "志愿者招募", "स्वयंसेवा आमंत्रण"],
+      "حملة تبرع": ["Donation campaign", "Campagne de dons", "Campaña de donación", "Campanha de doação", "Spendenkampagne", "Bağış kampanyası", "捐赠活动", "दान अभियान"],
+      "صيغة المحتوى": ["Format", "Format", "Formato", "Formato", "Format", "Format", "内容形式", "प्रारूप"],
+      "منشور نصي": ["Text post", "Publication texte", "Publicación de texto", "Publicação de texto", "Textbeitrag", "Metin gönderisi", "文字帖子", "टेक्स्ट पोस्ट"],
+      "فيديو قصير": ["Short video", "Vidéo courte", "Vídeo corto", "Vídeo curto", "Kurzvideo", "Kısa video", "短视频", "लघु वीडियो"],
+      "ريلز": ["Reel", "Reel", "Reel", "Reel", "Reel", "Reels", "短视频", "रील"],
+      "صورة فوتوغرافية": ["Photograph", "Photographie", "Fotografía", "Fotografia", "Foto", "Fotoğraf", "摄影图片", "फ़ोटोग्राफ़"],
+      "إنفوغراف": ["Infographic", "Infographie", "Infografía", "Infográfico", "Infografik", "İnfografik", "信息图", "इन्फोग्राफ़िक"],
+      "دوّارة / كاروسيل": ["Carousel", "Carrousel", "Carrusel", "Carrossel", "Karussell", "Kaydırmalı gönderi", "轮播图", "कैरसेल"],
+      "الجمهور المستهدف": ["Target audience", "Public cible", "Público objetivo", "Público-alvo", "Zielgruppe", "Hedef kitle", "目标受众", "लक्षित दर्शक"],
+      "نبرة المحتوى": ["Tone", "Ton", "Tono", "Tom", "Tonalität", "Ton", "语气", "शैली"],
+      "مصدر أو رابط مرجعي (اختياري)": ["Source or reference link (optional)", "Source ou lien de référence (facultatif)", "Fuente o enlace de referencia (opcional)", "Fonte ou link de referência (opcional)", "Quelle oder Referenzlink (optional)", "Kaynak veya referans bağlantısı (isteğe bağlı)", "来源或参考链接（可选）", "स्रोत या संदर्भ लिंक (वैकल्पिक)"],
+      "حالة الصور والموسيقى والعناصر": ["Rights status for images, music and assets", "Droits sur les images, la musique et les éléments", "Derechos de imágenes, música y recursos", "Direitos de imagens, música e recursos", "Rechte an Bildern, Musik und Elementen", "Görsel, müzik ve öğelerin hak durumu", "图像、音乐和素材的权利状态", "चित्र, संगीत और सामग्री के अधिकार"],
+      "اسم صاحب المادة أو صيغة النسب المطلوبة (اختياري)": ["Creator or required attribution (optional)", "Auteur ou attribution requise (facultatif)", "Autor o atribución requerida (opcional)", "Autor ou atribuição exigida (opcional)", "Urheber oder erforderliche Namensnennung (optional)", "Eser sahibi veya gerekli atıf (isteğe bağlı)", "作者或署名要求（可选）", "निर्माता या आवश्यक श्रेय (वैकल्पिक)"],
+      "بيانات حملة التبرع": ["Donation campaign details", "Détails de la campagne de dons", "Datos de la campaña de donación", "Detalhes da campanha de doação", "Angaben zur Spendenkampagne", "Bağış kampanyası bilgileri", "捐赠活动信息", "दान अभियान विवरण"],
+      "اسم الجهة المنظمة": ["Organizing organization", "Organisme organisateur", "Organización responsable", "Organização responsável", "Veranstaltende Organisation", "Düzenleyen kuruluş", "主办机构", "आयोजक संस्था"],
+      "رقم الترخيص أو مرجع الاعتماد": ["License or authorization reference", "Numéro de licence ou référence d’autorisation", "Licencia o referencia de autorización", "Licença ou referência de autorização", "Lizenz- oder Genehmigungsreferenz", "Lisans veya yetki referansı", "许可证或授权编号", "लाइसेंस या प्राधिकरण संदर्भ"],
+      "رابط التبرع الرسمي الآمن (HTTPS)": ["Official secure donation link (HTTPS)", "Lien officiel sécurisé de don (HTTPS)", "Enlace oficial seguro de donación (HTTPS)", "Link oficial seguro para doações (HTTPS)", "Offizieller sicherer Spendenlink (HTTPS)", "Resmî güvenli bağış bağlantısı (HTTPS)", "官方安全捐赠链接（HTTPS）", "आधिकारिक सुरक्षित दान लिंक (HTTPS)"],
+      "تفاصيل فرصة التطوع": ["Volunteer opportunity details", "Détails de la mission bénévole", "Detalles de la oportunidad de voluntariado", "Detalhes da oportunidade de voluntariado", "Details zum Ehrenamt", "Gönüllülük fırsatı ayrıntıları", "志愿活动详情", "स्वयंसेवा अवसर का विवरण"],
+      "الجهة المنظمة": ["Organizing body", "Organisme organisateur", "Entidad organizadora", "Entidade organizadora", "Veranstalter", "Düzenleyen kuruluş", "组织机构", "आयोजक संस्था"],
+      "المكان والموعد وطريقة التسجيل": ["Location, date and registration", "Lieu, date et inscription", "Lugar, fecha e inscripción", "Local, data e inscrição", "Ort, Datum und Anmeldung", "Yer, tarih ve kayıt", "地点、日期和报名方式", "स्थान, तिथि और पंजीकरण"],
+      "أنشئ مخطط المحتوى": ["Create content brief", "Créer le brief", "Crear el plan de contenido", "Criar briefing de conteúdo", "Content-Briefing erstellen", "İçerik planı oluştur", "创建内容方案", "सामग्री योजना बनाएँ"],
+      "مساحة الإنتاج": ["Production workspace", "Espace de production", "Espacio de producción", "Espaço de produção", "Produktionsbereich", "Üretim alanı", "制作空间", "निर्माण कार्यक्षेत्र"],
+      "نسخ المخطط": ["Copy brief", "Copier le brief", "Copiar el plan", "Copiar briefing", "Briefing kopieren", "Planı kopyala", "复制方案", "योजना कॉपी करें"],
+      "تنزيل ملف نصي": ["Download text file", "Télécharger le fichier texte", "Descargar archivo de texto", "Baixar arquivo de texto", "Textdatei herunterladen", "Metin dosyasını indir", "下载文本文件", "टेक्स्ट फ़ाइल डाउनलोड करें"],
+      "منتجات صُممت لتصنع فرقًا": ["Products designed to make a difference", "Des produits conçus pour faire la différence", "Productos diseñados para marcar la diferencia", "Produtos criados para fazer a diferença", "Produkte, die etwas bewirken", "Fark yaratmak için tasarlanan ürünler", "为创造改变而设计的产品", "फ़र्क लाने के लिए डिज़ाइन किए गए उत्पाद"],
+      "المتجر الإبداعي الرقمي": ["Creative digital shop", "Boutique créative numérique", "Tienda creativa digital", "Loja criativa digital", "Kreativer digitaler Shop", "Yaratıcı dijital mağaza", "创意数字商店", "रचनात्मक डिजिटल दुकान"],
+      "رفع منتج للبيع": ["Upload a product", "Ajouter un produit à vendre", "Subir un producto", "Enviar produto para venda", "Produkt zum Verkauf hochladen", "Satış için ürün yükle", "上传商品", "उत्पाद अपलोड करें"],
+      "طلب الشراء": ["Request to buy", "Demander l’achat", "Solicitar compra", "Solicitar compra", "Kauf anfragen", "Satın alma isteği", "咨询购买", "खरीदने का अनुरोध"],
+      "مكتبة معرفية تتجدد": ["A growing knowledge library", "Une bibliothèque de connaissances évolutive", "Una biblioteca de conocimiento en crecimiento", "Uma biblioteca de conhecimento em expansão", "Eine wachsende Wissensbibliothek", "Büyüyen bilgi kütüphanesi", "不断更新的知识库", "बढ़ता हुआ ज्ञान पुस्तकालय"],
+      "مقالات في التطورات والوعي": ["Articles on developments and awareness", "Articles sur les évolutions et la sensibilisation", "Artículos sobre avances y concienciación", "Artigos sobre avanços e conscientização", "Artikel zu Entwicklungen und Aufklärung", "Gelişmeler ve farkındalık yazıları", "发展与意识文章", "विकास और जागरूकता पर लेख"],
+      "تعلّم بخطوات عملية": ["Learn through practical steps", "Apprendre par la pratique", "Aprende con pasos prácticos", "Aprenda com passos práticos", "Mit praktischen Schritten lernen", "Uygulamalı adımlarla öğrenin", "通过实践步骤学习", "व्यावहारिक चरणों से सीखें"],
+      "كيف نشتغل سوا؟": ["How do we work together?", "Comment travaillons-nous ensemble ?", "¿Cómo trabajamos juntos?", "Como trabalhamos juntos?", "Wie arbeiten wir zusammen?", "Birlikte nasıl çalışıyoruz?", "我们如何合作？", "हम साथ कैसे काम करते हैं?"],
+      "اسمك": ["Your name", "Votre nom", "Tu nombre", "Seu nome", "Ihr Name", "Adınız", "您的姓名", "आपका नाम"],
+      "رسالتك": ["Your message", "Votre message", "Tu mensaje", "Sua mensagem", "Ihre Nachricht", "Mesajınız", "您的留言", "आपका संदेश"],
+      "جهّز رسالتي": ["Prepare my message", "Préparer mon message", "Preparar mi mensaje", "Preparar minha mensagem", "Nachricht vorbereiten", "Mesajımı hazırla", "准备留言", "मेरा संदेश तैयार करें"],
+      "نسخ الرسالة": ["Copy message", "Copier le message", "Copiar mensaje", "Copiar mensagem", "Nachricht kopieren", "Mesajı kopyala", "复制留言", "संदेश कॉपी करें"],
+      "فتح المحادثة": ["Open chat", "Ouvrir la conversation", "Abrir conversación", "Abrir conversa", "Chat öffnen", "Sohbeti aç", "打开对话", "चैट खोलें"],
+      "أسئلة تتكرر": ["Frequently asked questions", "Questions fréquentes", "Preguntas frecuentes", "Perguntas frequentes", "Häufige Fragen", "Sık sorulan sorular", "常见问题", "अक्सर पूछे जाने वाले प्रश्न"],
+      "قبل ما نبدأ": ["Before we begin", "Avant de commencer", "Antes de empezar", "Antes de começar", "Bevor wir beginnen", "Başlamadan önce", "开始之前", "शुरू करने से पहले"],
+      "إنستغرام": ["Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "Instagram", "इंस्टाग्राम"],
+      "البيئة": ["Environment", "Environnement", "Medio ambiente", "Meio ambiente", "Umwelt", "Çevre", "环境", "पर्यावरण"],
+      "الصناعة": ["Industry", "Industrie", "Industria", "Indústria", "Industrie", "Sanayi", "工业", "उद्योग"],
+      "المجتمع": ["Society", "Société", "Sociedad", "Sociedade", "Gesellschaft", "Toplum", "社会", "समाज"],
+      "الثقافة": ["Culture", "Culture", "Cultura", "Cultura", "Kultur", "Kültür", "文化", "संस्कृति"],
+      "التقنية": ["Technology", "Technologie", "Tecnología", "Tecnologia", "Technologie", "Teknoloji", "技术", "तकनीक"],
+      "التعليم": ["Education", "Éducation", "Educación", "Educação", "Bildung", "Eğitim", "教育", "शिक्षा"],
+      "الاقتصاد": ["Economy", "Économie", "Economía", "Economia", "Wirtschaft", "Ekonomi", "经济", "अर्थव्यवस्था"],
+      "الإعلام": ["Media", "Médias", "Medios", "Mídia", "Medien", "Medya", "媒体", "मीडिया"],
+      "الكل": ["All", "Tout", "Todo", "Tudo", "Alle", "Tümü", "全部", "सभी"],
+      "المحفوظات": ["Saved", "Enregistrés", "Guardados", "Salvos", "Gespeichert", "Kaydedilenler", "已收藏", "सहेजे गए"],
+      "تسويق": ["Marketing", "Marketing", "Marketing", "Marketing", "Marketing", "Pazarlama", "营销", "विपणन"],
+      "تصميم": ["Design", "Design", "Diseño", "Design", "Design", "Tasarım", "设计", "डिज़ाइन"],
+      "محتوى": ["Content", "Contenu", "Contenido", "Conteúdo", "Inhalt", "İçerik", "内容", "सामग्री"],
+      "المحفوظات": ["Saved", "Enregistrés", "Guardados", "Salvos", "Gespeichert", "Kaydedilenler", "已收藏", "सहेजे गए"],
+      "دفاتر": ["Notebooks", "Carnets", "Cuadernos", "Cadernos", "Notizbücher", "Defterler", "笔记本", "नोटबुक"],
+      "قوالب": ["Templates", "Modèles", "Plantillas", "Modelos", "Vorlagen", "Şablonlar", "模板", "टेम्पलेट"],
+      "تصاميم": ["Designs", "Designs", "Diseños", "Designs", "Designs", "Tasarımlar", "设计作品", "डिज़ाइन"],
+      "ملابس وتصاميم": ["Apparel & designs", "Vêtements et designs", "Ropa y diseños", "Roupas e designs", "Kleidung & Designs", "Giyim ve tasarımlar", "服装与设计", "परिधान और डिज़ाइन"],
+      "فوتوغرافيا": ["Photography", "Photographie", "Fotografía", "Fotografia", "Fotografie", "Fotoğrafçılık", "摄影", "फ़ोटोग्राफ़ी"],
+      "دورات وملفات تعلم": ["Courses & learning files", "Cours et ressources", "Cursos y materiales", "Cursos e materiais", "Kurse & Lernmaterial", "Kurslar ve öğrenme dosyaları", "课程与学习资料", "पाठ्यक्रम और शिक्षण सामग्री"],
+      "رقمي — تنزيل ملف": ["Digital — file download", "Numérique — téléchargement", "Digital — descarga", "Digital — baixar arquivo", "Digital — Datei herunterladen", "Dijital — dosya indir", "数字版 — 文件下载", "डिजिटल — फ़ाइल डाउनलोड"],
+      "طلب وتصميم حسب الطلب": ["Custom order & design", "Commande et création sur mesure", "Pedido y diseño personalizado", "Pedido e design sob medida", "Individuelle Bestellung & Gestaltung", "Özel sipariş ve tasarım", "定制设计与订单", "कस्टम ऑर्डर और डिज़ाइन"],
+      "مادي — شحن بعد التأكيد": ["Physical — shipping to be confirmed", "Physique — livraison à confirmer", "Físico — envío por confirmar", "Físico — envio a confirmar", "Physisch — Versand nach Bestätigung", "Fiziksel — gönderim onaylanacak", "实物 — 确认后发货", "भौतिक — पुष्टि के बाद शिपिंग"],
+      "اسم المنتج": ["Product name", "Nom du produit", "Nombre del producto", "Nome do produto", "Produktname", "Ürün adı", "商品名称", "उत्पाद का नाम"],
+      "الفئة": ["Category", "Catégorie", "Categoría", "Categoria", "Kategorie", "Kategori", "类别", "श्रेणी"],
+      "نوع التسليم": ["Delivery type", "Type de livraison", "Tipo de entrega", "Tipo de entrega", "Lieferart", "Teslimat türü", "交付方式", "डिलीवरी प्रकार"],
+      "السعر بالدينار المغربي (MAD)": ["Price in Moroccan dirhams (MAD)", "Prix en dirhams marocains (MAD)", "Precio en dirhams marroquíes (MAD)", "Preço em dirhams marroquinos (MAD)", "Preis in marokkanischen Dirham (MAD)", "Fas dirhemi fiyatı (MAD)", "摩洛哥迪拉姆价格 (MAD)", "मोरक्कन दिरहम में कीमत (MAD)"],
+      "وصف مختصر": ["Short description", "Brève description", "Descripción breve", "Descrição breve", "Kurzbeschreibung", "Kısa açıklama", "简短说明", "संक्षिप्त विवरण"],
+      "صورة العرض (اختياري)": ["Preview image (optional)", "Image d’aperçu (facultative)", "Imagen de vista previa (opcional)", "Imagem de prévia (opcional)", "Vorschaubild (optional)", "Önizleme görseli (isteğe bağlı)", "预览图片（可选）", "पूर्वावलोकन छवि (वैकल्पिक)"],
+      "ملف المنتج الرقمي (اختياري)": ["Digital product file (optional)", "Fichier numérique (facultatif)", "Archivo digital (opcional)", "Arquivo digital (opcional)", "Digitale Produktdatei (optional)", "Dijital ürün dosyası (isteğe bağlı)", "数字产品文件（可选）", "डिजिटल उत्पाद फ़ाइल (वैकल्पिक)"],
+      "حفظ ونشر المنتج": ["Save and publish product", "Enregistrer et publier", "Guardar y publicar producto", "Salvar e publicar produto", "Produkt speichern und veröffentlichen", "Ürünü kaydet ve yayınla", "保存并发布商品", "उत्पाद सहेजें और प्रकाशित करें"],
+      "تسجيل الدخول": ["Sign in", "Connexion", "Iniciar sesión", "Entrar", "Anmelden", "Giriş yap", "登录", "लॉगिन"],
+      "إنشاء حساب": ["Create account", "Créer un compte", "Crear cuenta", "Criar conta", "Konto erstellen", "Hesap oluştur", "创建账户", "खाता बनाएँ"],
+      "البريد الإلكتروني": ["Email address", "Adresse e-mail", "Correo electrónico", "E-mail", "E-Mail-Adresse", "E-posta adresi", "电子邮箱", "ईमेल पता"],
+      "كلمة المرور": ["Password", "Mot de passe", "Contraseña", "Senha", "Passwort", "Şifre", "密码", "पासवर्ड"],
+      "دخول": ["Sign in", "Connexion", "Entrar", "Entrar", "Anmelden", "Giriş yap", "登录", "लॉगिन"],
+      "إغلاق": ["Close", "Fermer", "Cerrar", "Fechar", "Schließen", "Kapat", "关闭", "बंद करें"],
+      "اقرأ المقال": ["Read article", "Lire l’article", "Leer artículo", "Ler artigo", "Artikel lesen", "Makaleyi oku", "阅读文章", "लेख पढ़ें"],
+      "ابدأ المسار": ["Start course", "Commencer le cours", "Iniciar curso", "Iniciar curso", "Kurs beginnen", "Kursa başla", "开始课程", "पाठ्यक्रम शुरू करें"],
+      "متابعة": ["Continue", "Continuer", "Continuar", "Continuar", "Weiter", "Devam et", "继续", "जारी रखें"],
+      "نصيحة اليوم": ["Tip of the day", "Conseil du jour", "Consejo del día", "Dica do dia", "Tipp des Tages", "Günün ipucu", "每日提示", "आज की सलाह"],
+      "تحديث يومي": ["Daily update", "Mise à jour quotidienne", "Actualización diaria", "Atualização diária", "Tägliche Aktualisierung", "Günlük güncelleme", "每日更新", "दैनिक अपडेट"],
+      "كل الحقوق محفوظة": ["All rights reserved", "Tous droits réservés", "Todos los derechos reservados", "Todos os direitos reservados", "Alle Rechte vorbehalten", "Tüm hakları saklıdır", "版权所有", "सर्वाधिकार सुरक्षित"],
+      "تصميم المنشورات": ["Post design", "Design de publications", "Diseño de publicaciones", "Design de publicações", "Beitragsdesign", "Gönderi tasarımı", "帖子设计", "पोस्ट डिज़ाइन"],
+      "صناعة الريلز": ["Reels production", "Création de Reels", "Creación de Reels", "Criação de Reels", "Reels-Produktion", "Reels üretimi", "短视频制作", "रील निर्माण"],
+      "هوية علامتك": ["Brand identity", "Identité de marque", "Identidad de marca", "Identidade da marca", "Markenidentität", "Marka kimliği", "品牌形象", "ब्रांड पहचान"],
+      "محتوى صفحاتك": ["Social media content", "Contenu de vos pages", "Contenido para tus redes", "Conteúdo para suas páginas", "Social-Media-Inhalte", "Sosyal medya içeriği", "社交媒体内容", "सोशल मीडिया सामग्री"],
+      "دفتر تخطيط أسبوعي": ["Weekly planner", "Planificateur hebdomadaire", "Planificador semanal", "Planejador semanal", "Wochenplaner", "Haftalık planlayıcı", "每周计划本", "साप्ताहिक योजनाकार"],
+      "قالب دوّارة تسويقية": ["Marketing carousel template", "Modèle de carrousel marketing", "Plantilla de carrusel de marketing", "Modelo de carrossel de marketing", "Marketing-Karussell-Vorlage", "Pazarlama kaydırmalı gönderi şablonu", "营销轮播模板", "मार्केटिंग कैरसेल टेम्पलेट"],
+      "تصميم تيشيرت «اصنع أثرًا»": ["Make an impact T-shirt design", "Design de t-shirt « Créez un impact »", "Diseño de camiseta «Crea impacto»", "Design de camiseta «Cause impacto»", "T-Shirt-Design „Wirkung schaffen“", "İz Bırak tasarımlı tişört", "创造影响力 T 恤设计", "प्रभाव डालें टी-शर्ट डिज़ाइन"],
+      "أساسيات التسويق الرقمي": ["Digital marketing fundamentals", "Fondamentaux du marketing numérique", "Fundamentos del marketing digital", "Fundamentos do marketing digital", "Grundlagen des digitalen Marketings", "Dijital pazarlamanın temelleri", "数字营销基础", "डिजिटल मार्केटिंग की मूल बातें"],
+      "التجارة الإلكترونية": ["E-commerce", "Commerce électronique", "Comercio electrónico", "Comércio eletrônico", "E-Commerce", "E-ticaret", "电子商务", "ई-कॉमर्स"],
+      "مبادئ المحاسبة": ["Accounting principles", "Principes de comptabilité", "Principios de contabilidad", "Princípios de contabilidade", "Buchhaltungsgrundlagen", "Muhasebe ilkeleri", "会计原理", "लेखांकन के सिद्धांत"],
+      "صحافة رقمية والتحقق": ["Digital journalism & verification", "Journalisme numérique et vérification", "Periodismo digital y verificación", "Jornalismo digital e verificação", "Digitaljournalismus & Verifikation", "Dijital gazetecilik ve doğrulama", "数字新闻与核实", "डिजिटल पत्रकारिता और सत्यापन"],
+      "الإعلام المالي": ["Financial media", "Médias financiers", "Medios financieros", "Mídia financeira", "Finanzmedien", "Finans medyası", "财经媒体", "वित्तीय मीडिया"],
+      "مهارات البحث العلمي": ["Research skills", "Compétences en recherche", "Habilidades de investigación", "Habilidades de pesquisa", "Wissenschaftliche Recherche", "Araştırma becerileri", "研究技能", "शोध कौशल"],
+      "كيف تتحول المبادرات الخضراء إلى أثر قابل للقياس؟": ["How can green initiatives create measurable impact?", "Comment les initiatives vertes créent-elles un impact mesurable ?", "¿Cómo generan impacto medible las iniciativas verdes?", "Como iniciativas verdes geram impacto mensurável?", "Wie erzielen grüne Initiativen messbare Wirkung?", "Yeşil girişimler ölçülebilir etkiyi nasıl sağlar?", "绿色倡议如何产生可衡量的影响？", "हरित पहल मापने योग्य प्रभाव कैसे डालती हैं?"],
+      "ما أهمية التحول الرقمي في المصانع؟": ["Why does digital transformation matter in factories?", "Pourquoi la transformation numérique est-elle importante en usine ?", "¿Por qué importa la transformación digital en las fábricas?", "Por que a transformação digital importa nas fábricas?", "Warum ist digitale Transformation in Fabriken wichtig?", "Fabrikalarda dijital dönüşüm neden önemlidir?", "工厂数字化转型为何重要？", "कारखानों में डिजिटल परिवर्तन क्यों महत्वपूर्ण है?"],
+      "كيف نبني مجتمعًا أكثر اعتمادًا على المعرفة؟": ["How can we build a more knowledge-driven society?", "Comment bâtir une société davantage fondée sur le savoir ?", "¿Cómo construir una sociedad más basada en el conocimiento?", "Como construir uma sociedade mais baseada no conhecimento?", "Wie bauen wir eine wissensbasiertere Gesellschaft auf?", "Bilgiye dayalı bir toplumu nasıl kurarız?", "如何建设更加依靠知识的社会？", "ज्ञान-आधारित समाज कैसे बनाएँ?"],
+      "لماذا يملك حفظ التراث الرقمي أهمية؟": ["Why is preserving digital heritage important?", "Pourquoi préserver le patrimoine numérique ?", "¿Por qué es importante conservar el patrimonio digital?", "Por que preservar o patrimônio digital?", "Warum ist die Bewahrung des digitalen Erbes wichtig?", "Dijital mirası korumak neden önemlidir?", "为什么保护数字遗产很重要？", "डिजिटल विरासत का संरक्षण क्यों महत्वपूर्ण है?"],
+      "كيف تقرأ تحديثًا رقميًا قبل اعتماده؟": ["How to assess a digital update before adopting it", "Comment évaluer une mise à jour numérique avant de l’adopter", "Cómo evaluar una actualización digital antes de adoptarla", "Como avaliar uma atualização digital antes de adotá-la", "Ein digitales Update vor der Einführung bewerten", "Dijital bir güncellemeyi kullanmadan önce değerlendirme", "如何评估数字更新后再采用？", "अपनाने से पहले डिजिटल अपडेट का मूल्यांकन कैसे करें"],
+      "طريقة تعلم تدمج الجامعة بالسوق": ["A learning method that connects university and work", "Une méthode d’apprentissage qui relie université et monde professionnel", "Un método de aprendizaje que conecta la universidad con el trabajo", "Um método de aprendizagem que conecta a universidade ao mercado", "Lernen, das Hochschule und Beruf verbindet", "Üniversiteyi iş dünyasıyla buluşturan öğrenme yöntemi", "连接大学与职场的学习方法", "विश्वविद्यालय और काम को जोड़ने की सीखने की विधि"],
+      "فهم المؤشرات الاقتصادية من غير تعقيد": ["Understanding economic indicators made simple", "Comprendre simplement les indicateurs économiques", "Entender los indicadores económicos sin complicaciones", "Entenda indicadores econômicos sem complicação", "Wirtschaftsindikatoren einfach verstehen", "Ekonomik göstergeleri kolayca anlamak", "轻松理解经济指标", "आर्थिक संकेतकों को सरलता से समझें"],
+      "التحقق من الصورة قبل أن تنتشر": ["Verify an image before it spreads", "Vérifier une image avant sa diffusion", "Verifica una imagen antes de que se difunda", "Verifique uma imagem antes que se espalhe", "Ein Bild prüfen, bevor es sich verbreitet", "Bir görsel yayılmadan önce doğrulayın", "图片传播前先核实", "फैलने से पहले छवि की पुष्टि करें"],
+      "الأفكار": ["Ideas", "Idées", "Ideas", "Ideias", "Ideen", "Fikirler", "创意", "विचार"],
+      "Craft and Click — نصنع حضورًا يليق بعلامتك": ["Craft and Click — A presence worthy of your brand", "Craft and Click — Une présence à la hauteur de votre marque", "Craft and Click — Una presencia a la altura de tu marca", "Craft and Click — Uma presença à altura da sua marca", "Craft and Click — Ein Auftritt, der zu Ihrer Marke passt", "Craft and Click — Markanıza yakışan bir görünürlük", "Craft and Click — 打造契合品牌的影响力", "Craft and Click — आपके ब्रांड के अनुरूप पहचान"],
+      "هذه النسخة تحفظ الحساب المحلي فقط على هذا الجهاز، وليست تسجيل دخول حقيقي عبر خادم آمن.": ["This demo stores an account only on this device; it is not secure server-based sign-in.", "Cette démo conserve le compte sur cet appareil uniquement ; il ne s’agit pas d’une connexion sécurisée par serveur.", "Esta demo guarda la cuenta solo en este dispositivo; no es un inicio de sesión seguro en servidor.", "Esta demonstração guarda a conta apenas neste dispositivo; não é um login seguro em servidor.", "Dieses Demo speichert das Konto nur auf diesem Gerät und bietet keine sichere Server-Anmeldung.", "Bu demo hesabı yalnızca bu cihazda saklar; güvenli sunucu girişi değildir.", "此演示账户仅保存在本设备，不是安全的服务器登录。", "यह डेमो खाता केवल इस डिवाइस पर रखता है; यह सुरक्षित सर्वर लॉगिन नहीं है।"],
+      "لا تنشئ كلمة مرور مستخدمة في مواقعك الأخرى؛ حساب هذه النسخة تجريبي ومحلي ولا يزامن مع خادم.": ["Do not reuse a password. This demo account is local and does not sync with a server.", "N’utilisez pas un mot de passe existant. Ce compte démo est local et ne se synchronise pas avec un serveur.", "No reutilices contraseñas. Esta cuenta de prueba es local y no se sincroniza con un servidor.", "Não reutilize senhas. Esta conta de demonstração é local e não sincroniza com um servidor.", "Verwenden Sie kein wiederverwendetes Passwort. Dieses Demo-Konto ist lokal und wird nicht synchronisiert.", "Başka yerde kullandığınız parolayı kullanmayın. Demo hesabı yereldir ve sunucuyla eşitlenmez.", "请勿重复使用密码。演示账户仅保存在本地，不与服务器同步。", "पासवर्ड दोबारा उपयोग न करें। यह डेमो खाता स्थानीय है और सर्वर से सिंक नहीं होता।"],
+      "المشروع الجميل يبدأ بمحادثة.": ["A great project starts with a conversation.", "Un beau projet commence par une conversation.", "Un gran proyecto comienza con una conversación.", "Um grande projeto começa com uma conversa.", "Ein gutes Projekt beginnt mit einem Gespräch.", "Güzel bir proje bir sohbetle başlar.", "好项目，从一次交流开始。", "एक अच्छा प्रोजेक्ट बातचीत से शुरू होता है।"],
+      "المقال": ["Article", "Article", "Artículo", "Artigo", "Artikel", "Makale", "文章", "लेख"],
+      "خدمات إبداعية مصممة لتقوّي حضورك وتخلي رسالتك توصل بوضوح.": ["Creative services to strengthen your presence and deliver your message clearly.", "Des services créatifs pour renforcer votre présence et transmettre clairement votre message.", "Servicios creativos para fortalecer tu presencia y comunicar tu mensaje con claridad.", "Serviços criativos para fortalecer sua presença e transmitir sua mensagem com clareza.", "Kreative Leistungen stärken Ihre Präsenz und vermitteln Ihre Botschaft klar.", "Yaratıcı hizmetler görünürlüğünüzü güçlendirir ve mesajınızı net iletir.", "创意服务提升影响力，让信息清晰传达。", "रचनात्मक सेवाएँ पहचान मजबूत करती हैं और संदेश स्पष्ट पहुँचाती हैं।"],
+      "ما لقينا نتائج مطابقة. جرّب كلمة ثانية أو اختر «الكل».": ["No matching results. Try another term or choose “All”.", "Aucun résultat correspondant. Essayez un autre terme ou choisissez « Tout ».", "No hay resultados. Prueba otro término o elige «Todo».", "Nenhum resultado. Tente outro termo ou escolha “Tudo”.", "Keine passenden Ergebnisse. Versuchen Sie einen anderen Begriff oder wählen Sie „Alle“.", "Eşleşen sonuç yok. Başka bir terim deneyin veya “Tümü”nü seçin.", "没有匹配结果。请尝试其他词或选择“全部”。", "कोई परिणाम नहीं। दूसरा शब्द आज़माएँ या “सभी” चुनें।"],
+      "لا توجد منتجات في هذه الفئة بعد.": ["No products in this category yet.", "Aucun produit dans cette catégorie pour le moment.", "Aún no hay productos en esta categoría.", "Ainda não há produtos nesta categoria.", "In dieser Kategorie gibt es noch keine Produkte.", "Bu kategoride henüz ürün yok.", "此类别暂时没有商品。", "इस श्रेणी में अभी उत्पाद नहीं हैं।"],
+      "تعذر حفظ الملف في هذا المتصفح. تحقق من مساحة التخزين أو اختَر ملفًا أصغر.": ["Could not save the file in this browser. Check storage or choose a smaller file.", "Impossible d’enregistrer le fichier dans ce navigateur. Vérifiez l’espace disponible ou choisissez un fichier plus petit.", "No se pudo guardar el archivo. Comprueba el almacenamiento o elige un archivo más pequeño.", "Não foi possível salvar o arquivo. Verifique o armazenamento ou escolha um arquivo menor.", "Datei konnte nicht gespeichert werden. Prüfen Sie den Speicherplatz oder wählen Sie eine kleinere Datei.", "Dosya kaydedilemedi. Depolamayı kontrol edin veya daha küçük bir dosya seçin.", "无法在此浏览器中保存文件。请检查存储空间或选择较小文件。", "इस ब्राउज़र में फ़ाइल सेव नहीं हुई। स्टोरेज जाँचें या छोटी फ़ाइल चुनें।"],
+      "تم نسخ الرسالة. افتح المحادثة وأرسلها.": ["Message copied. Open the chat and send it.", "Message copiée. Ouvrez la conversation et envoyez-la.", "Mensaje copiado. Abre el chat y envíalo.", "Mensagem copiada. Abra o chat e envie.", "Nachricht kopiert. Öffnen Sie den Chat und senden Sie sie.", "Mesaj kopyalandı. Sohbeti açıp gönderin.", "留言已复制。打开对话并发送。", "संदेश कॉपी हुआ। चैट खोलें और भेजें।"],
+      "تم نسخ المخطط كاملًا.": ["Brief copied.", "Brief copié.", "Plan copiado.", "Briefing copiado.", "Briefing kopiert.", "Plan kopyalandı.", "方案已复制。", "योजना कॉपी हुई।"],
+      "حدّدنا المخطط؛ انسخه يدويًا.": ["The brief is selected; copy it manually.", "Le brief est sélectionné ; copiez-le manuellement.", "El plan está seleccionado; cópialo manualmente.", "O briefing está selecionado; copie-o manualmente.", "Das Briefing ist markiert; kopieren Sie es manuell.", "Plan seçildi; elle kopyalayın.", "方案已选中，请手动复制。", "योजना चुनी गई है; इसे मैन्युअल रूप से कॉपी करें।"],
+      "خطأ": ["Error", "Erreur", "Error", "Erro", "Fehler", "Hata", "错误", "त्रुटि"],
+      "خدمات إبداعية مصممة لتقوّي حضورك وتخلي رسالتك توصل بوضوح.": ["Creative services to strengthen your presence and deliver your message clearly.", "Des services créatifs pour renforcer votre présence et transmettre clairement votre message.", "Servicios creativos para fortalecer tu presencia y comunicar tu mensaje con claridad.", "Serviços criativos para fortalecer sua presença e transmitir sua mensagem com clareza.", "Kreative Leistungen für mehr Präsenz und eine klare Botschaft.", "Görünürlüğünüzü güçlendiren ve mesajınızı net ileten yaratıcı hizmetler.", "以创意服务提升影响力，让品牌信息清晰传达。", "रचनात्मक सेवाएँ जो आपकी पहचान मजबूत करें और संदेश स्पष्ट करें।"],
+      "المقالات": ["Articles", "Articles", "Artículos", "Artigos", "Artikel", "Makaleler", "文章", "लेख"],
+      "ملاحظات عملية تساعدك تطوّر محتواك وتبني حضورًا رقميًا أقوى.": ["Practical ideas to improve your content and strengthen your digital presence.", "Des conseils pratiques pour améliorer votre contenu et renforcer votre présence numérique.", "Ideas prácticas para mejorar tu contenido y fortalecer tu presencia digital.", "Ideias práticas para melhorar seu conteúdo e fortalecer sua presença digital.", "Praktische Ideen für bessere Inhalte und eine stärkere digitale Präsenz.", "İçeriğinizi geliştirmek ve dijital görünürlüğünüzü güçlendirmek için pratik fikirler.", "实用建议，帮助改进内容并增强数字影响力。", "सामग्री बेहतर करने और डिजिटल पहचान मजबूत करने के व्यावहारिक सुझाव।"],
+      "أساسيات التسويق الرقمي": ["Digital marketing fundamentals", "Fondamentaux du marketing numérique", "Fundamentos del marketing digital", "Fundamentos do marketing digital", "Grundlagen des digitalen Marketings", "Dijital pazarlamanın temelleri", "数字营销基础", "डिजिटल मार्केटिंग की मूल बातें"],
+      "نصيحة تعلم الصباح": ["Morning learning tip", "Conseil d’apprentissage du matin", "Consejo de aprendizaje de la mañana", "Dica de aprendizagem da manhã", "Lerntipp am Morgen", "Sabah öğrenme önerisi", "晨间学习提示", "सुबह की सीखने की सलाह"],
+      "نصيحة بيئية": ["Environmental tip", "Conseil environnemental", "Consejo ambiental", "Dica ambiental", "Umwelttipp", "Çevre önerisi", "环保提示", "पर्यावरण संबंधी सलाह"],
+      "نصيحة تقنية": ["Technology tip", "Conseil technologique", "Consejo tecnológico", "Dica de tecnologia", "Techniktipp", "Teknoloji önerisi", "技术提示", "तकनीकी सलाह"],
+      "نصيحة إعلامية": ["Media literacy tip", "Conseil d’éducation aux médias", "Consejo de alfabetización mediática", "Dica de educação midiática", "Tipp zur Medienkompetenz", "Medya okuryazarlığı önerisi", "媒体素养提示", "मीडिया साक्षरता सलाह"],
+      "نصيحة تسويقية": ["Marketing tip", "Conseil marketing", "Consejo de marketing", "Dica de marketing", "Marketingtipp", "Pazarlama önerisi", "营销提示", "मार्केटिंग सलाह"],
+      "نصيحة مجتمعية": ["Community tip", "Conseil communautaire", "Consejo comunitario", "Dica comunitária", "Gemeinschaftstipp", "Topluluk önerisi", "社区提示", "समुदाय संबंधी सलाह"],
+      "نصيحة ثقافية": ["Cultural tip", "Conseil culturel", "Consejo cultural", "Dica cultural", "Kulturtipp", "Kültür önerisi", "文化提示", "सांस्कृतिक सलाह"],
+      "أرسل استفسارك أو منشورك": ["Send your inquiry or post", "Envoyez votre demande ou publication", "Envía tu consulta o publicación", "Envie sua dúvida ou publicação", "Anfrage oder Beitrag senden", "Sorunuzu veya gönderinizi iletin", "发送咨询或投稿", "अपना प्रश्न या पोस्ट भेजें"],
+      "تجهيز الرسالة": ["Prepare message", "Préparer le message", "Preparar mensaje", "Preparar mensagem", "Nachricht vorbereiten", "Mesajı hazırla", "准备留言", "संदेश तैयार करें"],
+      "استفسار عام": ["General inquiry", "Demande générale", "Consulta general", "Dúvida geral", "Allgemeine Anfrage", "Genel soru", "一般咨询", "सामान्य पूछताछ"],
+      "اقتراح فكرة للمحتوى": ["Suggest a content idea", "Proposer une idée de contenu", "Sugerir una idea de contenido", "Sugerir uma ideia de conteúdo", "Content-Idee vorschlagen", "İçerik fikri öner", "建议内容创意", "सामग्री का विचार सुझाएँ"],
+      "الاسم الكامل": ["Full name", "Nom complet", "Nombre completo", "Nome completo", "Vollständiger Name", "Ad soyad", "姓名", "पूरा नाम"],
+      "كلمة مرور جديدة": ["New password", "Nouveau mot de passe", "Nueva contraseña", "Nova senha", "Neues Passwort", "Yeni şifre", "新密码", "नया पासवर्ड"],
+      "المكان والموعد وطريقة التسجيل": ["Location, date and how to register", "Lieu, date et modalités d’inscription", "Lugar, fecha y cómo registrarse", "Local, data e como se inscrever", "Ort, Termin und Anmeldung", "Yer, tarih ve kayıt yöntemi", "地点、时间和报名方式", "स्थान, तिथि और पंजीकरण का तरीका"],
+      "محتوى صفحاتك": ["Social media content", "Contenu de vos pages", "Contenido para redes sociales", "Conteúdo das suas páginas", "Social-Media-Inhalte", "Sosyal medya içeriği", "社交媒体内容", "सोशल मीडिया सामग्री"],
+      "الدوّارة": ["Carousel", "Carrousel", "Carrusel", "Carrossel", "Karussell", "Kaydırmalı gönderi", "轮播图", "कैरसेल"],
+      "ابحث عن فكرة...": ["Search ideas...", "Rechercher des idées...", "Buscar ideas...", "Buscar ideias...", "Ideen suchen...", "Fikir ara...", "搜索创意...", "विचार खोजें..."],
+      "ابحث في المقالات": ["Search articles", "Rechercher des articles", "Buscar artículos", "Pesquisar artigos", "Artikel suchen", "Makalelerde ara", "搜索文章", "लेख खोजें"],
+      "حسابي": ["My account", "Mon compte", "Mi cuenta", "Minha conta", "Mein Konto", "Hesabım", "我的账户", "मेरा खाता"],
+      "تفعيل الوضع الداكن": ["Enable dark mode", "Activer le mode sombre", "Activar modo oscuro", "Ativar modo escuro", "Dunkelmodus aktivieren", "Koyu modu aç", "开启深色模式", "डार्क मोड चालू करें"],
+      "تفعيل الوضع الفاتح": ["Enable light mode", "Activer le mode clair", "Activar modo claro", "Ativar modo claro", "Hellmodus aktivieren", "Açık modu aç", "开启浅色模式", "लाइट मोड चालू करें"],
+      "فتح القائمة": ["Open menu", "Ouvrir le menu", "Abrir menú", "Abrir menu", "Menü öffnen", "Menüyü aç", "打开菜单", "मेन्यू खोलें"],
+      "إغلاق القائمة": ["Close menu", "Fermer le menu", "Cerrar menú", "Fechar menu", "Menü schließen", "Menüyü kapat", "关闭菜单", "मेन्यू बंद करें"],
+      "اختيار لغة المنصة": ["Choose site language", "Choisir la langue du site", "Elegir idioma del sitio", "Escolher idioma do site", "Seitensprache wählen", "Site dilini seçin", "选择网站语言", "साइट की भाषा चुनें"],
+      "من نحن": ["About us", "À propos", "Sobre nosotros", "Sobre nós", "Über uns", "Hakkımızda", "关于我们", "हमारे बारे में"],
+      "دورات للمهارات التي تحتاجها جامعتك ومشروعك": ["Courses for the skills your studies and projects need", "Des cours pour les compétences utiles à vos études et projets", "Cursos para las habilidades que necesitan tus estudios y proyectos", "Cursos para as habilidades que seus estudos e projetos precisam", "Kurse für die Fähigkeiten in Studium und Beruf", "Eğitim ve projeler için gereken beceriler", "学习与项目所需技能课程", "पढ़ाई और परियोजनाओं के लिए आवश्यक कौशल पाठ्यक्रम"],
+      "المشروع الجميل يبدأ بمحادثة.": ["A great project starts with a conversation.", "Un beau projet commence par une conversation.", "Un gran proyecto comienza con una conversación.", "Um grande projeto começa com uma conversa.", "Ein gutes Projekt beginnt mit einem Gespräch.", "Güzel bir proje bir sohbetle başlar.", "好项目，从一次交流开始。", "एक अच्छा प्रोजेक्ट बातचीत से शुरू होता है।"],
+      "Craft and Click. نصنع أثرًا، بفكرة.": ["Craft and Click. Ideas that make an impact.", "Craft and Click. Des idées qui ont de l’impact.", "Craft and Click. Ideas que generan impacto.", "Craft and Click. Ideias que geram impacto.", "Craft and Click. Ideen mit Wirkung.", "Craft and Click. Etki yaratan fikirler.", "Craft and Click. 创意创造影响。", "Craft and Click. प्रभाव डालने वाले विचार।"],
+      "نؤمن أن لكل علامة قصة تستحق أن تُروى. نشتغل معك خطوة بخطوة لنصنع محتوى واضحًا، جميلًا، وقريبًا من الناس.": ["Every brand has a story worth telling. We work with you step by step to create clear, thoughtful content that connects with people.", "Chaque marque a une histoire à raconter. Nous avançons avec vous pour créer un contenu clair, soigné et proche des gens.", "Cada marca tiene una historia que merece contarse. Trabajamos contigo paso a paso para crear contenido claro y cercano.", "Toda marca tem uma história que merece ser contada. Trabalhamos com você para criar conteúdo claro e próximo das pessoas.", "Jede Marke hat eine erzählenswerte Geschichte. Gemeinsam entwickeln wir klare, ansprechende Inhalte.", "Her markanın anlatılmaya değer bir hikâyesi var. Birlikte net ve insanlara yakın içerikler oluşturuyoruz.", "每个品牌都有值得讲述的故事。我们与您携手创作清晰、真诚、贴近受众的内容。", "हर ब्रांड की एक कहानी होती है। हम साथ मिलकर स्पष्ट और लोगों से जुड़ी सामग्री बनाते हैं।"],
+      "هوية متناسقة تعبّر عنك": ["A consistent identity that reflects you", "Une identité cohérente qui vous ressemble", "Una identidad coherente que te representa", "Uma identidade coerente que representa você", "Ein einheitlicher Auftritt, der Sie widerspiegelt", "Sizi yansıtan tutarlı bir kimlik", "展现您的统一品牌形象", "आपको दर्शाने वाली सुसंगत पहचान"],
+      "محتوى يلامس جمهورك": ["Content that connects with your audience", "Un contenu qui touche votre public", "Contenido que conecta con tu audiencia", "Conteúdo que se conecta com seu público", "Inhalte, die Ihre Zielgruppe erreichen", "Kitlenizle bağ kuran içerik", "贴近受众的内容", "दर्शकों से जुड़ने वाली सामग्री"],
+      "أفكار مناسبة لأهدافك": ["Ideas aligned with your goals", "Des idées adaptées à vos objectifs", "Ideas alineadas con tus objetivos", "Ideias alinhadas aos seus objetivos", "Ideen passend zu Ihren Zielen", "Hedeflerinize uygun fikirler", "契合目标的创意", "आपके लक्ष्यों के अनुरूप विचार"],
+      "تعاون مرن وواضح": ["A clear and flexible collaboration", "Une collaboration claire et flexible", "Colaboración clara y flexible", "Uma colaboração clara e flexível", "Klare und flexible Zusammenarbeit", "Açık ve esnek iş birliği", "清晰灵活的合作", "स्पष्ट और लचीला सहयोग"],
+      "أفكار صغيرة، فرق كبير": ["Small ideas, big impact", "Petites idées, grand impact", "Pequeñas ideas, gran impacto", "Pequenas ideias, grande impacto", "Kleine Ideen, große Wirkung", "Küçük fikirler, büyük etki", "小创意，大影响", "छोटे विचार, बड़ा प्रभाव"],
+      "مقالات في التطورات والوعي": ["Articles on developments and awareness", "Articles sur les évolutions et la sensibilisation", "Artículos sobre avances y concienciación", "Artigos sobre avanços e conscientização", "Artikel zu Entwicklungen und Aufklärung", "Gelişmeler ve farkındalık yazıları", "发展与意识文章", "विकास और जागरूकता पर लेख"],
+      "قراءات عربية مبسطة في البيئة والصناعة والمجتمع والثقافة والاقتصاد والتقنية والتعليم والاقتصاد الرقمي.": ["Accessible articles on the environment, industry, society, culture, economics, technology, education and the digital economy.", "Des articles accessibles sur l’environnement, l’industrie, la société, la culture, l’économie, la technologie et l’éducation.", "Lecturas accesibles sobre medio ambiente, industria, sociedad, cultura, economía, tecnología y educación.", "Leituras acessíveis sobre meio ambiente, indústria, sociedade, cultura, economia, tecnologia e educação.", "Verständliche Artikel zu Umwelt, Industrie, Gesellschaft, Kultur, Wirtschaft, Technik und Bildung.", "Çevre, sanayi, toplum, kültür, ekonomi, teknoloji ve eğitim üzerine anlaşılır yazılar.", "以通俗方式介绍环境、工业、社会、文化、经济、技术和教育。", "पर्यावरण, उद्योग, समाज, संस्कृति, अर्थव्यवस्था, तकनीक और शिक्षा पर सरल लेख।"],
+      "المسارات قصيرة قابلة للتقدم على هذا الجهاز، لا شهادات رسمية ولا محتوى مدفوع مخفي.": ["Short learning paths with progress saved on this device. No formal certificates or hidden paid content.", "Des parcours courts avec progression enregistrée sur cet appareil. Aucun diplôme officiel ni contenu payant caché.", "Rutas breves con progreso guardado en este dispositivo. Sin certificados oficiales ni contenido de pago oculto.", "Trilhas curtas com progresso salvo neste dispositivo. Sem certificados oficiais ou conteúdo pago oculto.", "Kurze Lernpfade mit lokal gespeichertem Fortschritt. Keine offiziellen Zertifikate oder versteckten Kosten.", "İlerleme bu cihazda saklanan kısa eğitim yolları. Resmî sertifika veya gizli ücret yoktur.", "简短学习路径，进度保存在本设备。不提供官方证书，也无隐藏付费内容。", "छोटे सीखने के रास्ते, प्रगति इसी डिवाइस पर सहेजी जाती है। कोई आधिकारिक प्रमाणपत्र या छिपी फीस नहीं।"],
+      "المشروع الجميل يبدأ بمحادثة.": ["A great project starts with a conversation.", "Un beau projet commence par une conversation.", "Un gran proyecto comienza con una conversación.", "Um grande projeto começa com uma conversa.", "Ein gutes Projekt beginnt mit einem Gespräch.", "Güzel bir proje bir sohbetle başlar.", "好项目，从一次交流开始。", "एक अच्छा प्रोजेक्ट बातचीत से शुरू होता है।"],
+      "احكِ لنا عن احتياجك، ونجهّز لك رسالة تقدر ترسلها مباشرة عبر قناة التواصل.": ["Tell us what you need and we’ll prepare a message you can send through our contact channel.", "Parlez-nous de votre besoin et nous préparerons un message à envoyer par notre canal de contact.", "Cuéntanos qué necesitas y prepararemos un mensaje para enviar por nuestro canal de contacto.", "Conte o que precisa e prepararemos uma mensagem para enviar pelo nosso canal de contato.", "Erzählen Sie uns, was Sie brauchen. Wir bereiten eine Nachricht für unseren Kontaktkanal vor.", "İhtiyacınızı anlatın; iletişim kanalımızdan gönderebileceğiniz bir mesaj hazırlayalım.", "告诉我们您的需求，我们会准备一条可通过联系渠道发送的信息。", "अपनी ज़रूरत बताएँ; हम संपर्क माध्यम से भेजने के लिए संदेश तैयार करेंगे।"],
+      "اسمك": ["Your name", "Votre nom", "Tu nombre", "Seu nome", "Ihr Name", "Adınız", "您的姓名", "आपका नाम"],
+      "كيف نقدر نساعدك؟": ["How can we help?", "Comment pouvons-nous vous aider ?", "¿Cómo podemos ayudarte?", "Como podemos ajudar?", "Wie können wir helfen?", "Nasıl yardımcı olabiliriz?", "我们能如何帮助您？", "हम कैसे मदद कर सकते हैं?"],
+      "رسالتك": ["Your message", "Votre message", "Tu mensaje", "Sua mensagem", "Ihre Nachricht", "Mesajınız", "您的留言", "आपका संदेश"],
+      "ما الذي يجعل الدعوة للتفاعل واضحة؟": ["What makes a call to action clear?", "Qu’est-ce qui rend un appel à l’action clair ?", "¿Qué hace clara una llamada a la acción?", "O que torna uma chamada para ação clara?", "Was macht eine Handlungsaufforderung klar?", "Bir eylem çağrısını açık yapan nedir?", "怎样的行动号召才清晰？", "किससे कार्रवाई का आह्वान स्पष्ट होता है?"],
+      "هل أقدر أطلب خدمة واحدة فقط؟": ["Can I order just one service?", "Puis-je commander un seul service ?", "¿Puedo pedir un solo servicio?", "Posso pedir apenas um serviço?", "Kann ich nur eine Leistung buchen?", "Yalnızca tek bir hizmet alabilir miyim?", "我可以只订购一项服务吗？", "क्या मैं केवल एक सेवा ले सकता हूँ?"],
+      "أكيد. نقدر نبدأ بالخدمة اللي تحتاجها الآن، ونوسّع التعاون مع نمو مشروعك.": ["Absolutely. We can start with what you need now and expand as your project grows.", "Bien sûr. Nous pouvons commencer par votre besoin actuel et élargir la collaboration avec votre projet.", "Claro. Podemos empezar con lo que necesitas ahora y ampliar la colaboración cuando crezca tu proyecto.", "Claro. Podemos começar pelo que você precisa agora e ampliar a parceria conforme o projeto cresce.", "Natürlich. Wir beginnen mit Ihrem aktuellen Bedarf und bauen die Zusammenarbeit mit Ihrem Projekt aus.", "Elbette. İhtiyacınız olan hizmetle başlar, projeniz büyüdükçe iş birliğini genişletiriz.", "当然。可以从当前所需服务开始，随着项目成长再扩大合作。", "ज़रूर। अभी ज़रूरी सेवा से शुरुआत करें और प्रोजेक्ट बढ़ने पर सहयोग बढ़ाएँ।"],
+      "كيف أرسل تفاصيل مشروعي؟": ["How can I send my project details?", "Comment envoyer les détails de mon projet ?", "¿Cómo envío los detalles de mi proyecto?", "Como envio os detalhes do meu projeto?", "Wie kann ich Projektdetails senden?", "Proje ayrıntılarımı nasıl iletebilirim?", "如何发送项目详情？", "मैं अपने प्रोजेक्ट का विवरण कैसे भेजूँ?"],
+      "اكتب نبذة بسيطة في نموذج التواصل، ثم افتح المحادثة المجهزة وأرسلها لنا عبر إنستغرام.": ["Write a short note in the contact form, then open the prepared chat and send it to us on Instagram.", "Écrivez quelques lignes dans le formulaire, puis ouvrez la conversation préparée et envoyez-la-nous sur Instagram.", "Escribe una breve nota en el formulario y envíanosla por Instagram desde la conversación preparada.", "Escreva uma breve mensagem no formulário e envie pelo Instagram usando a conversa preparada.", "Schreiben Sie eine kurze Nachricht ins Formular und senden Sie sie über den vorbereiteten Instagram-Chat.", "Formda kısa bir açıklama yazın ve hazırlanan Instagram sohbetinden gönderin.", "在联系表单中简述需求，然后打开准备好的 Instagram 对话发送给我们。", "संपर्क फ़ॉर्म में संक्षेप लिखें, फिर तैयार Instagram चैट में भेजें।"],
+      "هل تساعدونني في أفكار المحتوى أيضًا؟": ["Can you also help with content ideas?", "Aidez-vous aussi à trouver des idées de contenu ?", "¿También ayudan con ideas de contenido?", "Vocês também ajudam com ideias de conteúdo?", "Helfen Sie auch bei Content-Ideen?", "İçerik fikirleri konusunda da yardımcı olur musunuz?", "你们也能帮助构思内容吗？", "क्या आप सामग्री के विचारों में भी मदद करते हैं?"],
+      "نعم، نساعدك في توليد أفكار مناسبة لجمهورك، وتنظيمها ضمن خطة محتوى واضحة.": ["Yes. We help generate ideas for your audience and organize them into a clear content plan.", "Oui. Nous trouvons des idées adaptées à votre public et les organisons dans un plan clair.", "Sí. Creamos ideas para tu audiencia y las organizamos en un plan de contenido claro.", "Sim. Criamos ideias para seu público e as organizamos em um plano claro.", "Ja. Wir entwickeln passende Ideen und ordnen sie in einem klaren Content-Plan.", "Evet. Kitlenize uygun fikirler üretip net bir içerik planında düzenliyoruz.", "可以。我们会为您的受众构思内容，并整理成清晰的计划。", "हाँ। हम आपके दर्शकों के लिए विचार बनाकर स्पष्ट योजना में व्यवस्थित करते हैं।"]
+    };
+
     const SERVICE_ICONS = {
       design: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m14.8 6.2 3 3"/></svg>',
       reel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4 12 10M14 4l5 6M3 10h18"/><path d="m10 13 5 3-5 3z" fill="currentColor" stroke="none"/></svg>',
@@ -822,6 +1061,59 @@
       }
     };
     const saved = storage.read();
+    let activeLanguage = LANGUAGES[saved.language] ? saved.language : "ar";
+    const localizedAttributes = ["placeholder", "aria-label", "title"];
+    function translatedText(value) {
+      if (activeLanguage === "ar") return value;
+      const progress = value.match(/^متابعة — (\d+)%$/);
+      if (progress) return `${translatedText("متابعة")} — ${progress[1]}%`;
+      const day = value.match(/^اليوم (\d+)$/);
+      if (day) return `${translatedText("اليوم")} ${day[1]}`;
+      const translations = TRANSLATIONS[value];
+      return translations ? (translations[LANGUAGES[activeLanguage].index] || value) : value;
+    }
+    function localizePage() {
+      const language = LANGUAGES[activeLanguage] || LANGUAGES.ar;
+      document.documentElement.lang = activeLanguage;
+      document.documentElement.dir = language.direction;
+      document.title = translatedText("Craft and Click — نصنع حضورًا يليق بعلامتك");
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let textNode;
+      while ((textNode = walker.nextNode())) {
+        if (textNode.parentElement?.closest("script,style")) continue;
+        if (textNode.nodeValue !== textNode.__ccRendered) textNode.__ccSource = textNode.nodeValue;
+        const source = textNode.__ccSource ?? textNode.nodeValue;
+        const translated = translatedText(source.trim());
+        const leading = source.match(/^\s*/)?.[0] || "";
+        const trailing = source.match(/\s*$/)?.[0] || "";
+        const next = `${leading}${translated}${trailing}`;
+        if (textNode.nodeValue !== next) {
+          textNode.__ccRendered = next;
+          textNode.nodeValue = next;
+        } else {
+          textNode.__ccRendered = next;
+        }
+      }
+      document.querySelectorAll(localizedAttributes.map(attribute => `[${attribute}]`).join(",")).forEach(node => {
+        localizedAttributes.forEach(attribute => {
+          if (!node.hasAttribute(attribute)) return;
+          const key = `__ccSource_${attribute}`;
+          const renderedKey = `__ccRendered_${attribute}`;
+          if (node.getAttribute(attribute) !== node[renderedKey]) node[key] = node.getAttribute(attribute);
+          const value = translatedText(node[key] ?? node.getAttribute(attribute));
+          node[renderedKey] = value;
+          if (node.getAttribute(attribute) !== value) node.setAttribute(attribute, value);
+        });
+      });
+    }
+    function setLanguage(languageCode) {
+      activeLanguage = LANGUAGES[languageCode] ? languageCode : "ar";
+      saved.language = activeLanguage;
+      storage.write(saved);
+      const selector = $("#languageSelect");
+      if (selector) selector.value = activeLanguage;
+      localizePage();
+    }
     let activeCategory = "الكل";
     const categories = ["الكل", ...new Set(POSTS.map(post => post.category)), "المحفوظات"];
 
@@ -1281,6 +1573,16 @@
     renderStore();
     renderSellerList();
     refreshAccount();
+    $("#languageSelect").value = activeLanguage;
+    $("#languageSelect").addEventListener("change", event => setLanguage(event.currentTarget.value));
+    localizePage();
+    new MutationObserver(() => localizePage()).observe(document.body, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: localizedAttributes
+    });
     const campaignLink = $("#campaignLink");
     function validateCampaignLink() {
       if (!campaignLink.required || !campaignLink.value.trim()) {
