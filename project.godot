@@ -1,0 +1,19 @@
+; Engine configuration file.
+; Edit using the Godot editor where possible.
+
+config_version=5
+
+[application]
+
+config/name="Magician of Light"
+config/name_localized={"ar": "حارس النور"}
+config/version="1.0.0"
+config/icon="res://icon.png"
+run/main_scene="res://Main.tscn"
+
+[display]
+
+window/size/viewport_width=800
+window/size/viewport_height=480
+window/stretch/mode="canvas_items"
+window/handheld/orientation=0
