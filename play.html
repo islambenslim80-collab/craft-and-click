@@ -2,484 +2,203 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101526">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101526'/%3E%3Cpath d='M38 9a23 23 0 1 0 18 36A21 21 0 0 1 38 9' fill='%23ffe18a'/%3E%3C/svg%3E">
-<title>حارس النور | Arcana Amplify</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0d2d28">
+<title>حراس النور | Arcana Amplify</title>
 <style>
-  :root {
-    --night: #101526;
-    --panel: #1b2740;
-    --gold: #ffe18a;
-    --cyan: #69e8ff;
-    --purple: #9a68d8;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; padding: 14px;
-    background: radial-gradient(ellipse at top, #25304a, var(--night) 70%);
-    color: #fff;
-    font-family: system-ui, sans-serif; text-align: center;
-  }
-  h1 { margin: 4px 0; color: var(--gold); font-size: 1.55rem; }
-  #brand {
-    color: #b4c2e1; font-size: .82rem; letter-spacing: .12em;
-    direction: ltr; margin-bottom: 10px;
-  }
-  #status {
-    width: min(94vw, 800px); margin: 8px auto; padding: 10px;
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px;
-    border: 1px solid #526383; border-radius: 12px;
-    background: #182239dd; font-size: .94rem;
-  }
-  #status strong { color: var(--gold); }
-  #message { min-height: 28px; margin: 6px auto; color: var(--gold); }
-  canvas {
-    display: block; width: min(94vw, 800px); height: auto; margin: 8px auto;
-    border: 3px solid #65749b; border-radius: 12px;
-    background: #18263a; touch-action: none;
-  }
-  .controls {
-    display: flex; align-items: center; justify-content: center;
-    gap: clamp(20px, 10vw, 100px); margin: 10px auto;
-  }
-  .pad { display: grid; grid-template-columns: repeat(3, 50px); gap: 5px; }
-  button {
-    min-width: 48px; min-height: 44px; border: 1px solid #68799d;
-    border-radius: 10px; padding: 8px 12px; background: #38486a;
-    color: white; font: inherit; font-size: 17px; touch-action: none;
-    cursor: pointer;
-  }
-  button:active { background: #536b98; transform: scale(.97); }
-  #spell { background: #7545ae; border-color: #b48be7; }
-  #restart { display: none; margin: 10px auto; }
-  .layer {
-    position: fixed; inset: 0; z-index: 5; padding: 18px;
-    display: flex; align-items: center; justify-content: center;
-    background: #080d19ed;
-  }
-  #dialog { display: none; z-index: 6; background: #000b; }
-  #tutorial { display: none; z-index: 6; }
-  .card {
-    width: min(100%, 480px); padding: 26px; border-radius: 18px;
-    border: 1px solid #65749b;
-    background: linear-gradient(145deg, #25314d, #141c30);
-    box-shadow: 0 0 50px #7045ae55;
-  }
-  .logo {
-    direction: ltr; color: var(--gold); font-weight: 800;
-    font-size: clamp(1.15rem, 5vw, 1.65rem);
-    text-shadow: 0 0 16px #ffe18a88;
-    animation: glow 2s ease-in-out infinite alternate;
-  }
-  .sigil {
-    display: inline-grid; place-items: center; width: 72px; height: 72px;
-    margin: 12px; border: 2px solid var(--gold); border-radius: 50%;
-    color: var(--cyan); font-size: 2.3rem;
-    animation: float 2.5s ease-in-out infinite;
-  }
-  @keyframes glow { to { text-shadow: 0 0 28px #ffe18aaa; } }
-  @keyframes float { 50% { transform: translateY(-8px) rotate(8deg); } }
-  .primary { background: #7545ae; border-color: #c4a0f3; min-width: 150px; }
-  .instructions { text-align: right; line-height: 1.8; }
-  .instructions p { margin: 8px 0; }
-  .arrow { color: var(--gold); font-size: 1.2rem; }
-  input {
-    width: 100%; margin: 8px 0; padding: 11px; border-radius: 8px;
-    border: 1px solid #7182a4; font: inherit;
-  }
-  @media (max-width: 480px) {
-    body { padding: 8px; }
-    .controls { gap: 16px; }
-    .pad { grid-template-columns: repeat(3, 44px); gap: 4px; }
-    .pad button { min-width: 42px; padding: 4px; }
-  }
+:root{--ink:#172520;--cream:#fff8dc;--gold:#ffc83d;--green:#5eaa67;--deep:#173e35;--panel:#f6eed2;--line:#b99b5c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;overflow:hidden;background:#09221e;font-family:Tahoma,"Noto Sans Arabic",sans-serif;color:var(--ink)}
+button,input{font:inherit}button{border:0;cursor:pointer}
+.app{position:relative;width:min(100vw,520px);height:100dvh;margin:auto;overflow:hidden;background:#7dbb68}
+.topbar{position:absolute;z-index:20;top:0;inset-inline:0;height:74px;padding:10px 10px 8px;display:flex;align-items:center;gap:7px;direction:rtl;background:linear-gradient(#173e35,#1c5144);border-bottom:3px solid #0b2e27;box-shadow:0 4px 14px #06251f55}
+.profile{width:54px;height:54px;flex:none;border:3px solid #f4d373;border-radius:16px;background:linear-gradient(145deg,#ffe78c,#be7b32);display:grid;place-items:center;font-size:27px;box-shadow:inset 0 0 0 3px #fff3}
+.profile small{position:absolute;margin-top:45px;padding:1px 7px;border-radius:8px;background:#173e35;color:#fff;font-weight:800;font-size:10px}
+.currency{height:42px;min-width:100px;display:flex;align-items:center;justify-content:space-around;gap:5px;padding:6px 8px;border:2px solid #b9a261;border-radius:22px;background:#263c34;color:#fff;box-shadow:inset 0 2px #fff2}
+.currency b{font-size:13px}.gem{color:#74dcff}.gold{color:#ffd45d}.plus{width:25px;height:25px;border-radius:50%;background:#4da85d;color:#fff;font-weight:900}
+.level{margin-inline-start:auto;color:#fff;text-align:right;min-width:50px}.level b{display:block;color:#ffe57c;font-size:18px}.level small{font-size:10px;color:#bad1c4}
+.world{position:absolute;inset:74px 0 74px;overflow:hidden;background:linear-gradient(#79b769 0 40%,#63a55b 100%)}
+.world:before{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:18px 18px;transform:rotate(8deg)}
+.island{position:absolute;left:50%;top:48%;width:430px;height:310px;transform:translate(-50%,-50%) rotate(-2deg);border-radius:48% 52% 45% 55%;background:#78b85f;box-shadow:0 18px 0 #b08c55,0 26px 35px #21544466,inset 0 0 0 9px #91c86f}
+.road{position:absolute;width:150px;height:36px;left:140px;top:138px;border-radius:30px;background:#d2ad73;transform:rotate(10deg);box-shadow:0 3px #9d7d53}
+.road:after{content:"";position:absolute;width:125px;height:31px;left:42px;top:67px;border-radius:30px;background:#d2ad73;transform:rotate(-50deg)}
+.building{position:absolute;border:3px solid #6d5037;border-radius:12px 12px 8px 8px;background:#d89a56;box-shadow:0 8px 0 #5f6a45,0 12px 12px #25493655;text-align:center}
+.building:before{content:"";position:absolute;left:-8px;right:-8px;top:-20px;height:28px;border:3px solid #6d5037;border-radius:50% 50% 8px 8px;background:#9a4b3d;transform:rotate(-2deg)}
+.building span{position:relative;top:45px;font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000}
+.hall{left:150px;top:52px;width:130px;height:82px}.barracks{left:30px;top:172px;width:85px;height:64px}.mine{right:28px;top:150px;width:82px;height:64px}.lab{right:60px;top:40px;width:76px;height:60px}
+.building.locked{filter:saturate(.35);opacity:.82}.building.locked:after{content:"🔒";position:absolute;inset:14px 0 auto;font-size:20px}
+.tree{position:absolute;width:36px;height:50px}.tree:before{content:"";position:absolute;width:42px;height:42px;border-radius:50%;background:#367c43;box-shadow:0 8px #245735,inset 8px 5px #64a75c}.tree:after{content:"";position:absolute;width:8px;height:28px;left:17px;bottom:-5px;background:#72543a}
+.tree.t1{left:16px;top:68px}.tree.t2{right:5px;bottom:70px}.tree.t3{left:80px;bottom:15px}.tree.t4{right:112px;bottom:12px}
+.rune{position:absolute;left:50%;top:62%;width:70px;height:32px;transform:translate(-50%,-50%) rotate(-4deg);border:3px solid #617c51;border-radius:50%;background:#91c9d1;box-shadow:0 5px #558083,inset 0 0 12px #ddffff}
+.mission{position:absolute;z-index:8;right:10px;top:12px;width:190px;padding:10px 12px;border:3px solid #b99955;border-radius:15px;background:linear-gradient(145deg,#fff3bf,#d8bd75);box-shadow:0 5px 12px #214b3e66}
+.mission h3{margin:0 0 5px;font-size:13px}.mission p{margin:0;font-size:11px;color:#5e5541}.progress{height:8px;margin-top:7px;border-radius:8px;background:#8d784f;overflow:hidden}.progress i{display:block;height:100%;width:33%;background:#61b65f}
+.attack-wrap{position:absolute;z-index:9;left:50%;bottom:18px;transform:translateX(-50%)}
+.attack{width:122px;height:72px;border:4px solid #ffe89a;border-radius:28px;background:linear-gradient(#ffdf73,#ec9d2d);box-shadow:0 7px #985922,0 10px 18px #214a3d;color:#58350f;font-size:20px;font-weight:900;text-shadow:0 1px #fff9}
+.attack:active{transform:translateY(5px);box-shadow:0 2px #985922}
+.battle{display:none}.battle-mode .world{inset:74px 0 74px}.battle-mode .island,.battle-mode .mission,.battle-mode .attack-wrap{display:none}.battle-mode .battle{display:block}
+.battle canvas{position:absolute;inset:0;width:100%;height:100%;background:#7bb06d}
+.battlehud{position:absolute;z-index:10;top:10px;inset-inline:10px;display:flex;justify-content:space-between;align-items:center}
+.battlehud .pill{padding:8px 11px;border:2px solid #c9ad66;border-radius:14px;background:#173e35e9;color:#fff;font-size:12px}
+.battlehud b{color:#ffe07a}
+.exit{width:42px;height:42px;border-radius:50%;border:2px solid #d7b66a;background:#3b2c29;color:#fff;font-size:20px}
+.controls-game{position:absolute;z-index:11;left:10px;bottom:12px;display:grid;grid-template-columns:repeat(3,48px);gap:4px}.controls-game button{width:48px;height:48px;padding:0;border-radius:50%;background:#173e35dc;border:2px solid #d9bd73;font-size:19px}
+.spell{position:absolute;z-index:11;right:14px;bottom:15px;width:74px;height:74px;border-radius:50%;border:4px solid #d7bb75;background:linear-gradient(145deg,#a86ee2,#66409d);color:#fff;font-size:28px;box-shadow:0 6px #432866}.spell small{display:block;font-size:9px}
+.bottomnav{position:absolute;z-index:30;bottom:0;inset-inline:0;height:74px;display:grid;grid-template-columns:repeat(4,1fr);direction:ltr;background:linear-gradient(#1a4a3e,#10362f);border-top:3px solid #0b2e27;padding:5px 7px calc(5px + env(safe-area-inset-bottom))}
+.navbtn{position:relative;color:#bcd1c6;background:transparent;font-size:10px}.navbtn i{display:block;width:45px;height:39px;margin:auto;border-radius:13px 13px 7px 7px;background:#2c5a4d;border:2px solid #507b6d;font-style:normal;font-size:22px;line-height:35px}.navbtn.active{color:#fff}.navbtn.active i{background:#d5b35d;border-color:#ffe99a;box-shadow:0 4px #7f672f}
+.sheet{display:none;position:absolute;z-index:25;right:12px;left:12px;bottom:86px;max-height:52%;overflow:auto;border:3px solid #c3a660;border-radius:18px;background:#fff7dcf5;box-shadow:0 12px 30px #09251e88;padding:12px;color:#26382f;text-align:right}.sheet.open{display:block}.sheet h2{margin:0 0 8px;font-size:18px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:9px;border:2px solid #d3bc80;border-radius:12px;background:#fffdf2}.card b{display:block;color:#214d40}.card span{display:block;color:#6e6856;font-size:11px}
+.toast{position:absolute;z-index:50;left:50%;top:86px;transform:translate(-50%,-30px);padding:9px 14px;border:2px solid #e4c66e;border-radius:20px;background:#173e35f2;color:#fff;font-size:12px;white-space:nowrap;opacity:0;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+#dialog{display:none}.dialog-card{width:min(90%,390px)}
+.dialog-card input{width:100%;padding:12px;border:2px solid #bca464;border-radius:10px;text-align:center}.dialog-card button{width:100%;margin-top:7px}
+.splash{position:absolute;z-index:100;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 35%,#437b61,#102f29 62%,#091c18);color:#fff;transition:.5s}.splash.hide{opacity:0;pointer-events:none}.crest{width:150px;height:150px;margin:auto;border-radius:50%;border:7px solid #ffe18a;display:grid;place-items:center;font-size:70px;background:linear-gradient(145deg,#315f50,#17372f);box-shadow:0 0 40px #ffe18a55,inset 0 0 20px #0a1d18}.splash h1{margin:12px 0 4px;color:#ffe18a}.splash p{direction:ltr;color:#c9d7c2;letter-spacing:.1em}.enter{margin-top:18px;padding:13px 32px;border:3px solid #ffe99a;border-radius:18px;background:linear-gradient(#efc75d,#ba7b2c);color:#4e3211;font-weight:900;font-size:17px;box-shadow:0 6px #7c5124}
+@media(max-height:650px){.topbar{height:64px}.world{inset:64px 0 64px}.bottomnav{height:64px}.navbtn i{width:40px;height:34px;line-height:30px}.island{transform:translate(-50%,-50%) scale(.86)}}
 </style>
 </head>
 <body>
-<h1>حارس النور</h1>
-<div id="brand">craft_and_click_arcana_amplify</div>
-<div id="status" aria-live="polite">
-  <span>المرحلة: <strong id="stage">1</strong>/300</span>
-  <span>المستوى: <strong id="level">1</strong></span>
-  <span>الخبرة: <strong id="xp">0</strong></span>
-  <span>الصحة: <strong id="hp">5</strong></span>
-  <span>البلورات: <strong id="crystalCount">0</strong>/3</span>
-  <span>المكافأة: <strong id="reward">لا شيء بعد</strong></span>
-</div>
-<canvas id="game" width="800" height="480" aria-label="ساحة اللعبة"></canvas>
-<div id="message" aria-live="polite">أنقذ حارسة الغابة من لعنة سيد الظلام.</div>
-<div class="controls">
-  <button id="spell">أطلق تعويذة ✨</button>
-  <div class="pad" aria-label="أزرار الحركة">
-    <span></span><button data-key="ArrowUp" aria-label="أعلى">▲</button><span></span>
-    <button data-key="ArrowLeft" aria-label="يسار">◀</button>
-    <button data-key="ArrowDown" aria-label="أسفل">▼</button>
-    <button data-key="ArrowRight" aria-label="يمين">▶</button>
+<main class="app" id="app">
+  <header class="topbar">
+    <div class="profile">🛡️<small id="profileLevel">L1</small></div>
+    <div class="currency"><span class="gold">◉</span><b id="gold">1,240</b><button class="plus">+</button></div>
+    <div class="currency"><span class="gem">◆</span><b id="gems">85</b><button class="plus">+</button></div>
+    <div class="level"><small>ترتيبك</small><b><span id="rank">120</span>#</b></div>
+  </header>
+
+  <section class="world" id="world">
+    <div class="island">
+      <div class="road"></div>
+      <div class="building hall"><span>قصر النور</span></div>
+      <div class="building barracks"><span>ثكنة</span></div>
+      <div class="building mine"><span>منجم</span></div>
+      <div class="building lab locked"><span>المعبد</span></div>
+      <div class="tree t1"></div><div class="tree t2"></div><div class="tree t3"></div><div class="tree t4"></div>
+      <div class="rune"></div>
+    </div>
+    <aside class="mission">
+      <h3>🏆 المهمة الحالية</h3>
+      <p id="missionText">اطلب تعزيزًا وانطلق للمرحلة 1</p>
+      <div class="progress"><i id="missionProgress"></i></div>
+    </aside>
+    <div class="attack-wrap"><button class="attack" id="attack">هجوم ⚔️</button></div>
+  </section>
+
+  <section class="battle" id="battle">
+    <canvas id="game" width="800" height="480"></canvas>
+    <div class="battlehud">
+      <button class="exit" id="exit">‹</button>
+      <div class="pill">المرحلة <b id="stage">1</b>/300</div>
+      <div class="pill">بلورات <b id="crystals">0</b>/3</div>
+      <div class="pill">❤ <b id="health">5/5</b></div>
+    </div>
+    <div class="controls-game">
+      <span></span><button data-key="ArrowUp">▲</button><span></span>
+      <button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button>
+    </div>
+    <button class="spell" id="spell">✨<small>تعويذة</small></button>
+  </section>
+
+  <section class="sheet" id="sheet">
+    <h2 id="sheetTitle"></h2><div class="cards" id="sheetCards"></div>
+  </section>
+  <nav class="bottomnav">
+    <button class="navbtn active" data-sheet="village"><i>🏰</i>المملكة</button>
+    <button class="navbtn" data-sheet="map"><i>🗺️</i>الخريطة</button>
+    <button class="navbtn" data-sheet="heroes"><i>🛡️</i>الأبطال</button>
+    <button class="navbtn" data-sheet="shop"><i>🛒</i>المتجر</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+  <div class="layer" id="dialog">
+    <div class="dialog-card card">
+      <h2 style="color:#a0701c">لغز البوابة</h2>
+      <p id="dialogText">أنا أضيء الظلام، وأمنح القمر نوره. ما أنا؟</p>
+      <form id="answerForm"><input id="answer" autocomplete="off" placeholder="اكتب الإجابة"><button class="enter" type="submit">إجابة</button></form>
+    </div>
   </div>
-</div>
-<button id="restart">العب من جديد</button>
-<div id="intro" class="layer">
-  <div class="card">
-    <div class="sigil">✦</div>
-    <div class="logo">craft_and_click_arcana_amplify</div>
-    <h2 style="color:#ffe18a">حارس النور</h2>
-    <p>لعنة سيد الظلام اجتاحت الغابة الأسطورية. اجمع البلورات، تغلّب على الحراس، وأنقذ حارسة الغابة.</p>
-    <button id="start" class="primary">ابدأ المغامرة</button>
+  <div class="splash" id="splash">
+    <div><div class="crest">✦</div><h1>حراس النور</h1><p>CRAFT &amp; CLICK · ARCANA AMPLIFY</p><button class="enter" id="enter">ادخل إلى المملكة</button></div>
   </div>
-</div>
-<div id="dialog" class="layer" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-  <div class="card">
-    <h2 style="color:#ffe18a">لغز البوابة</h2>
-    <p id="dialogText">أنا أضيء الظلام، وأمنح القمر نوره. ما أنا؟</p>
-    <form id="answerForm">
-      <input id="answer" placeholder="اكتب الإجابة" autocomplete="off" required>
-      <button class="primary" type="submit">إجابة</button>
-    </form>
-  </div>
-</div>
-<div id="tutorial" class="layer">
-  <div class="card instructions">
-    <h2 style="color:#ffe18a;text-align:center">كيف تلعب؟</h2>
-    <p><span class="arrow">⬆️⬅️⬇️➡️</span> استخدم الأسهم أو أزرار الاتجاهات لتحريك المحارب.</p>
-    <p><span class="arrow">✨</span> اضغط «أطلق تعويذة» أو مفتاح المسافة لمهاجمة أقرب حارس.</p>
-    <p><span class="arrow">💎</span> اقترب من البلورات الثلاث لجمعها.</p>
-    <p><span class="arrow">🚪</span> بعد جمع البلورات وهزيمة الحراس، اذهب إلى البوابة وأجب عن اللغز.</p>
-    <p><span class="arrow">⭐</span> اربح الخبرة لترتقي وتحصل على الصحة والتعويذات والمكافآت.</p>
-    <button id="tutorialDone" class="primary">فهمت، لننطلق!</button>
-  </div>
-</div>
+</main>
 <script>
 "use strict";
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
-const $ = id => document.getElementById(id);
-const keys = new Set();
-const player = {
-  x: 70, y: 240, r: 14, hp: 5, maxHp: 5, crystals: 0,
-  cooldown: 0, hurt: 0, xp: 0, level: 1, stage: 1
-};
-let crystals = [
-  { x: 210, y: 105, got: false }, { x: 385, y: 350, got: false },
-  { x: 565, y: 120, got: false }
-];
-let enemies = [
-  { x: 315, y: 210, hp: 2, maxHp: 2, dx: 72 },
-  { x: 500, y: 300, hp: 2, maxHp: 2, dx: -84 },
-  { x: 650, y: 220, hp: 3, maxHp: 3, dx: 60 }
-];
-const regions = [
-  { name: "غابة الهمس", color: "#213b3a" },
-  { name: "كهوف البلور", color: "#26344a" },
-  { name: "وادي الرماد", color: "#49343a" },
-  { name: "قلعة الضباب", color: "#30314b" },
-  { name: "قصر سيد الظلام", color: "#382646" }
-];
-let bolts = [];
-let gateOpen = false;
-let gameOver = false;
-let puzzleOpen = false;
-let started = false;
-let tutorialOpen = false;
-let previousTime = 0;
-
-function say(text) { $("message").textContent = text; }
-function distance(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-function stageName(stage) {
-  const region = regions[Math.min(4, Math.floor((stage - 1) / 60))];
-  return `${region.name} — المنطقة ${((stage - 1) % 60) + 1}`;
+const $=id=>document.getElementById(id),app=$("app"),canvas=$("game"),ctx=canvas.getContext("2d"),keys=new Set();
+const player={x:70,y:240,hp:5,maxHp:5,crystals:0,stage:1,xp:0,level:1,cooldown:0,hurt:0};
+let crystals=[{x:210,y:105,got:false},{x:385,y:350,got:false},{x:565,y:120,got:false}];
+let enemies=[{x:315,y:210,hp:2,dx:72},{x:500,y:300,hp:2,dx:-84},{x:650,y:220,hp:3,dx:60}],bolts=[];
+let gateOpen=false,battle=false,puzzle=false,over=false,previous=0;
+const regionNames=["غابة الهمس","كهوف البلور","وادي الرماد","قلعة الضباب","قصر سيد الظلام"];
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function toast(text){$("toast").textContent=text;$("toast").classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function updateHud(){
+ $("stage").textContent=player.stage;$("crystals").textContent=player.crystals;$("health").textContent=player.hp+"/"+player.maxHp;
+ $("profileLevel").textContent="L"+player.level;$("missionText").textContent="اجمع البلورات وافتح طريق المرحلة "+player.stage;
+ $("missionProgress").style.width=Math.max(8,player.crystals/3*100)+"%";
 }
-
-function updateStatus() {
-  $("hp").textContent = `${player.hp}/${player.maxHp}`;
-  $("crystalCount").textContent = player.crystals;
-  $("level").textContent = player.level;
-  $("xp").textContent = player.xp;
-  $("stage").textContent = player.stage;
+$("enter").onclick=()=>{$("splash").classList.add("hide");toast("مرحبًا بك في مملكة النور")};
+$("attack").onclick=()=>startBattle();
+$("exit").onclick=()=>{battle=false;app.classList.remove("battle-mode");keys.clear()};
+function startBattle(){battle=true;over=false;gateOpen=false;puzzle=false;app.classList.add("battle-mode");updateHud();toast("بدأت الحملة!");}
+window.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();keys.add(e.key);if(e.key===" ")spell()});
+window.addEventListener("keyup",e=>keys.delete(e.key));
+document.querySelectorAll("[data-key]").forEach(b=>{const k=b.dataset.key;b.onpointerdown=e=>{e.preventeDefault?.();keys.add(k)};b.onpointerup=()=>keys.delete(k);b.onpointercancel=()=>keys.delete(k)});
+$("spell").onclick=spell;
+function spell(){
+ if(!battle||over||puzzle||player.cooldown>0)return;
+ const target=enemies.filter(e=>e.hp>0).sort((a,b)=>distance(player,a)-distance(player,b))[0];
+ if(!target){toast("لا يوجد حراس متبقون");return}
+ const dx=target.x-player.x,dy=target.y-player.y,len=Math.hypot(dx,dy)||1;
+ bolts.push({x:player.x,y:player.y,vx:dx/len*350,vy:dy/len*350,damage:player.level>=5?2:1});player.cooldown=.38;
 }
-
-function xpNeeded() { return player.level * 30; }
-
-function gainXP(amount) {
-  player.xp += amount;
-  while (player.xp >= xpNeeded()) {
-    player.xp -= xpNeeded();
-    player.level++;
-    player.maxHp++;
-    player.hp = Math.min(player.maxHp, player.hp + 2);
-    $("reward").textContent = player.level % 5 === 0
-      ? "عباءة حارس نادرة"
-      : "جرعة صحة + تعويذة أقوى";
-    say(`ارتقيت إلى المستوى ${player.level}! حصلت على مكافأة وتقوّت صحتك.`);
-  }
-  updateStatus();
+function nextStage(){
+ if(player.stage>=300){over=true;toast("انتصرت على الظلام وأنقذت المملكة!");return}
+ player.stage++;player.crystals=0;gateOpen=false;puzzle=false;bolts=[];player.x=70;player.y=240;
+ player.hp=Math.min(player.maxHp,player.hp+1);
+ crystals=[{x:210,y:105,got:false},{x:385,y:350,got:false},{x:565,y:120,got:false}];
+ const extra=Math.min(5,Math.floor((player.stage-1)/10));
+ enemies=[{x:315,y:210,hp:2+extra,dx:72+extra*5},{x:500,y:300,hp:2+extra,dx:-84-extra*5},{x:650,y:220,hp:3+extra,dx:60+extra*5}];
+ player.xp+=20;while(player.xp>=player.level*30){player.xp-=player.level*30;player.level++;player.maxHp++;player.hp=player.maxHp}
+ updateHud();toast("مرحلة جديدة: "+regionNames[Math.min(4,Math.floor((player.stage-1)/60))]+" — "+player.stage);
 }
-
-window.addEventListener("keydown", event => {
-  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) {
-    event.preventDefault();
-  }
-  keys.add(event.key);
-  if (event.key === " ") castSpell();
-});
-window.addEventListener("keyup", event => keys.delete(event.key));
-window.addEventListener("blur", () => keys.clear());
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) keys.clear();
-});
-
-document.querySelectorAll("[data-key]").forEach(button => {
-  const key = button.dataset.key;
-  button.addEventListener("pointerdown", event => {
-    event.preventDefault();
-    button.setPointerCapture(event.pointerId);
-    keys.add(key);
-  });
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach(type =>
-    button.addEventListener(type, () => keys.delete(key))
-  );
-});
-$("spell").addEventListener("click", castSpell);
-$("start").addEventListener("click", () => {
-  $("intro").style.display = "none";
-  tutorialOpen = true;
-  $("tutorial").style.display = "flex";
-});
-$("tutorialDone").addEventListener("click", () => {
-  tutorialOpen = false;
-  started = true;
-  $("tutorial").style.display = "none";
-  say("اجمع البلورات الثلاث. السهم الذهبي يشير إلى البلورة الأقرب.");
-});
-$("restart").addEventListener("click", () => location.reload());
-
-function castSpell() {
-  if (!started || gameOver || puzzleOpen || tutorialOpen || player.cooldown > 0) return;
-  const target = enemies.filter(enemy => enemy.hp > 0)
-    .sort((a, b) => distance(player, a) - distance(player, b))[0];
-  if (!target) {
-    say("لا يوجد حارس متبقٍ؛ ابحث عن بوابة الخروج!");
-    return;
-  }
-  player.cooldown = 0.4;
-  const dx = target.x - player.x;
-  const dy = target.y - player.y;
-  const length = Math.hypot(dx, dy) || 1;
-  bolts.push({
-    x: player.x, y: player.y, vx: dx / length * 330, vy: dy / length * 330,
-    damage: player.level >= 5 ? 2 : 1
-  });
+function update(dt){
+ if(!battle||over||puzzle)return;
+ player.cooldown=Math.max(0,player.cooldown-dt);player.hurt=Math.max(0,player.hurt-dt);
+ let dx=(keys.has("ArrowRight")?1:0)-(keys.has("ArrowLeft")?1:0),dy=(keys.has("ArrowDown")?1:0)-(keys.has("ArrowUp")?1:0),len=Math.hypot(dx,dy)||1;
+ player.x=Math.max(14,Math.min(786,player.x+(dx/len)*190*dt));player.y=Math.max(14,Math.min(466,player.y+(dy/len)*190*dt));
+ crystals.forEach(c=>{if(!c.got&&distance(player,c)<25){c.got=true;player.crystals++;player.xp+=10;updateHud();toast("بلورة نور! "+player.crystals+"/3")}});
+ enemies.forEach(e=>{if(e.hp<=0)return;e.x+=e.dx*dt;if(e.x<280||e.x>710)e.dx*=-1;if(distance(player,e)<31&&player.hurt<=0){player.hp--;player.hurt=1;updateHud();toast("تعرض المحارب للأذى");if(player.hp<=0){over=true;toast("انتهت المعركة — عد وحاول مجددًا")}}});
+ bolts.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;for(const e of enemies){if(e.hp>0&&distance(b,e)<23){e.hp-=b.damage;b.dead=true;if(e.hp<=0){player.xp+=15;updateHud()}break}}});
+ bolts=bolts.filter(b=>!b.dead&&b.x>=0&&b.x<=800&&b.y>=0&&b.y<=480);
+ if(player.x>748&&player.y>180&&player.y<300){
+  if(player.crystals<3){toast("تحتاج إلى 3 بلورات");player.x=735}
+  else if(enemies.some(e=>e.hp>0)){toast("اهزم الحراس أولًا");player.x=735}
+  else if(!gateOpen){puzzle=true;$("dialog").style.display="flex";$("answer").focus()}
+  else nextStage();
+ }
 }
-
-function update(delta) {
-  if (!started || gameOver || puzzleOpen || tutorialOpen) return;
-  let dx = Number(keys.has("ArrowRight") || keys.has("d") || keys.has("D")) -
-    Number(keys.has("ArrowLeft") || keys.has("a") || keys.has("A"));
-  let dy = Number(keys.has("ArrowDown") || keys.has("s") || keys.has("S")) -
-    Number(keys.has("ArrowUp") || keys.has("w") || keys.has("W"));
-  const length = Math.hypot(dx, dy) || 1;
-  player.x += dx / length * 220 * delta;
-  player.y += dy / length * 220 * delta;
-  player.x = Math.max(player.r, Math.min(790 - player.r, player.x));
-  player.y = Math.max(player.r, Math.min(470 - player.r, player.y));
-  player.cooldown = Math.max(0, player.cooldown - delta);
-  player.hurt = Math.max(0, player.hurt - delta);
-
-  crystals.forEach(crystal => {
-    if (!crystal.got && distance(player, crystal) < 25) {
-      crystal.got = true;
-      player.crystals++;
-      gainXP(10);
-      say(`جمعت بلورة سحرية! (${player.crystals}/3)`);
-      updateStatus();
-    }
-  });
-
-  enemies.forEach(enemy => {
-    if (enemy.hp <= 0) return;
-    enemy.x += enemy.dx * delta;
-    if (enemy.x < 280 || enemy.x > 710) {
-      enemy.x = Math.max(280, Math.min(710, enemy.x));
-      enemy.dx *= -1;
-    }
-    if (player.hurt === 0 && distance(player, enemy) < 27) {
-      player.hp--;
-      player.hurt = 1;
-      updateStatus();
-      if (player.hp <= 0) {
-        gameOver = true;
-        say("سقط المحارب في المعركة. حاول من جديد.");
-        $("restart").style.display = "block";
-      } else {
-        say("أصابك الحارس! ابتعد عنه وأطلق تعويذتك.");
-      }
-    }
-  });
-
-  bolts.forEach(bolt => {
-    bolt.x += bolt.vx * delta;
-    bolt.y += bolt.vy * delta;
-    for (const enemy of enemies) {
-      if (enemy.hp > 0 && distance(bolt, enemy) < 23) {
-        enemy.hp -= bolt.damage;
-        bolt.dead = true;
-        if (enemy.hp <= 0) {
-          gainXP(15);
-          say("هُزم حارس! حصلت على خبرة.");
-        }
-        break;
-      }
-    }
-  });
-  bolts = bolts.filter(bolt => !bolt.dead && bolt.x >= 0 && bolt.x <= 800 && bolt.y >= 0 && bolt.y <= 480);
-
-  if (gameOver) return;
-  if (player.x >= 748 && player.y > 180 && player.y < 300) {
-    const allDefeated = enemies.every(enemy => enemy.hp <= 0);
-    if (player.crystals < 3) {
-      say("البوابة تحتاج إلى ثلاث بلورات.");
-      player.x = 735;
-    } else if (!allDefeated) {
-      say("اهزم الحراس أولًا!");
-      player.x = 735;
-    } else if (!gateOpen) {
-      puzzleOpen = true;
-      $("dialogText").textContent = "أنا أضيء الظلام، وأمنح القمر نوره. ما أنا؟";
-      $("dialog").style.display = "flex";
-      $("answer").focus();
-    } else {
-      finishStage();
-    }
-  }
+function draw(){
+ ctx.clearRect(0,0,800,480);const ri=Math.min(4,Math.floor((player.stage-1)/60));ctx.fillStyle=["#213b3a","#26344a","#49343a","#30314b","#382646"][ri];ctx.fillRect(0,0,800,480);
+ ctx.fillStyle="#30485a";ctx.fillRect(0,190,800,100);
+ for(let i=0;i<10;i++){ctx.fillStyle=i%2?"#42613d":"#526b42";ctx.beginPath();ctx.arc(i*90+28,55,24,0,Math.PI*2);ctx.fill();ctx.fillStyle="#553d2e";ctx.fillRect(i*90+24,70,8,18)}
+ ctx.fillStyle=gateOpen?"#ffe18a":"#7b416d";ctx.fillRect(760,190,30,100);
+ crystals.forEach(c=>{if(c.got)return;ctx.fillStyle="#65eaff";ctx.beginPath();ctx.moveTo(c.x,c.y-12);ctx.lineTo(c.x+10,c.y);ctx.lineTo(c.x,c.y+12);ctx.lineTo(c.x-10,c.y);ctx.fill()});
+ enemies.forEach(e=>{if(e.hp<=0)return;ctx.fillStyle="#d84e58";ctx.beginPath();ctx.arc(e.x,e.y,17,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.fillText("♥".repeat(Math.min(e.hp,8)),e.x-15,e.y-23)});
+ bolts.forEach(b=>{ctx.fillStyle="#f8d66d";ctx.beginPath();ctx.arc(b.x,b.y,7,0,Math.PI*2);ctx.fill()});
+ ctx.fillStyle=player.hurt?"#fff":"#80d8ff";ctx.beginPath();ctx.arc(player.x,player.y,14,0,Math.PI*2);ctx.fill();
+ if(player.stage===1&&player.crystals<3){const c=crystals.find(v=>!v.got);if(c){ctx.strokeStyle="#ffe18a";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(player.x,player.y-24);ctx.lineTo(c.x,c.y);ctx.stroke();ctx.beginPath();ctx.arc(c.x,c.y,17,0,Math.PI*2);ctx.stroke()}}
 }
-
-function finishStage() {
-  if (player.stage >= 300) {
-    gameOver = true;
-    say("انتصرت على سيد الظلام وأنقذت حارسة الغابة!");
-    $("restart").style.display = "block";
-    return;
-  }
-  player.stage++;
-  player.crystals = 0;
-  player.hp = Math.min(player.hp + 1, player.maxHp);
-  gateOpen = false;
-  crystals = [
-    { x: 210, y: 105, got: false }, { x: 385, y: 350, got: false },
-    { x: 565, y: 120, got: false }
-  ];
-  const extra = Math.min(5, Math.floor((player.stage - 1) / 10));
-  enemies.forEach((enemy, i) => {
-    enemy.hp = enemy.maxHp = (i === 2 ? 3 : 2) + extra;
-    enemy.x = 315 + i * 155;
-    enemy.y = [210, 300, 220][i];
-    enemy.dx = [72 + extra * 5, -84 - extra * 5, 60 + extra * 5][i];
-  });
-  player.x = 70;
-  player.y = 240;
-  bolts = [];
-  gainXP(20);
-  updateStatus();
-  say(`وصلت إلى ${stageName(player.stage)}. اجمع البلورات وواصل المغامرة!`);
+function frame(time){const dt=Math.min((time-previous)/1000||0,.05);previous=time;update(dt);if(battle)draw();requestAnimationFrame(frame)}
+$("answerForm").onsubmit=e=>{e.preventDefault();const a=$("answer").value.trim();if(["القمر","النور","الضوء"].includes(a)){gateOpen=true;puzzle=false;$("dialog").style.display="none";$("answer").value="";toast("البوابة مفتوحة — ادخل للفوز بالمرحلة")}else $("dialogText").textContent="إجابة خاطئة. أنا أضيء الظلام وأمنح القمر نوره."};
+document.querySelectorAll(".navbtn").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");openSheet(btn.dataset.sheet)});
+function openSheet(type){
+ const data={
+ village:[["سجل الإنجاز","<span>"+player.stage+" من 300 مرحلة</span>"],["قوة الحارس","<span>المستوى "+player.level+"</span>"],["رشد اليوم","<span>20 دعاءً نوريًا متاحًا</span>"],["تحدي العشية","<span>اكسب 3 نجوم نادرة</span>"]],
+ map:[["غابة الهمس","<span>المراحل 1–60</span>"],["كهوف البلور","<span>المراحل 61–120</span>"],["وادي الرماد","<span>المراحل 121–180</span>"],["قصر الظلام","<span>المراحل 241–300</span>"]],
+ heroes:[["حارس النور","<span>تعويذة اتجاهية · المستوى "+player.level+"</span>"],["حارسة الغابة","<span>تحتاج إنقاذًا في المرحلة 300</span>"],["سيد الظلام","<span>خصم الحملة النهائي</span>"],["المباركة","<span>حماية ومكافآت إضافية</span>"]],
+ shop:[["حزمة البلورات","<span>85 بلورة متاحة</span>"],["جرعة الحياة","<span>تستعيد الصحة كاملة</span>"],["عباءة الحارس","<span>مكافأة المستوى الخمسي</span>"],["خريطة المنطقة","<span>تكشف طريق المرحلة</span>"]]
+ }[type];
+ $("sheetTitle").textContent={village:"مملكة النور",map:"خريطة الحملة",heroes:"الأبطال والخصوم",shop:"متجر المملكة"}[type];
+ $("sheetCards").innerHTML=data.map(x=>'<div class="card"><b>'+x[0]+'</b>'+x[1]+'</div>').join("");
+ $("sheet").classList.add("open");
 }
-
-function draw() {
-  ctx.clearRect(0, 0, 800, 480);
-  const region = regions[Math.min(4, Math.floor((player.stage - 1) / 60))];
-  ctx.fillStyle = region.color;
-  ctx.fillRect(0, 0, 800, 480);
-  ctx.fillStyle = "#30485a";
-  ctx.fillRect(0, 190, 800, 100);
-
-  for (let i = 0; i < 10; i++) {
-    ctx.fillStyle = i % 2 ? "#42613d" : "#526b42";
-    ctx.beginPath();
-    ctx.arc(i * 90 + 28, 55, 24, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#553d2e";
-    ctx.fillRect(i * 90 + 24, 70, 8, 18);
-  }
-
-  ctx.fillStyle = gateOpen ? "#ffe18a" : "#7b416d";
-  ctx.fillRect(760, 190, 30, 100);
-  ctx.fillStyle = "#fff";
-  ctx.font = "16px system-ui";
-  ctx.fillText(gateOpen ? "مفتوحة" : "بوابة", 735, 175);
-
-  crystals.forEach(crystal => {
-    if (crystal.got) return;
-    ctx.fillStyle = "#65eaff";
-    ctx.beginPath();
-    ctx.moveTo(crystal.x, crystal.y - 12);
-    ctx.lineTo(crystal.x + 10, crystal.y);
-    ctx.lineTo(crystal.x, crystal.y + 12);
-    ctx.lineTo(crystal.x - 10, crystal.y);
-    ctx.fill();
-  });
-
-  enemies.forEach(enemy => {
-    if (enemy.hp <= 0) return;
-    ctx.fillStyle = "#d84e58";
-    ctx.beginPath();
-    ctx.arc(enemy.x, enemy.y, 17, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.fillText("♥".repeat(Math.min(enemy.hp, 8)), enemy.x - 15, enemy.y - 23);
-  });
-
-  bolts.forEach(bolt => {
-    ctx.fillStyle = "#f8d66d";
-    ctx.beginPath();
-    ctx.arc(bolt.x, bolt.y, 7, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  ctx.fillStyle = player.hurt > 0 ? "#fff" : "#80d8ff";
-  ctx.beginPath();
-  ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "#fff";
-  ctx.fillText("المحارب", player.x - 25, player.y - 22);
-
-  if (started && player.stage === 1 && player.crystals < 3) {
-    const target = crystals.find(crystal => !crystal.got);
-    if (!target) return;
-    ctx.strokeStyle = "#ffe18a";
-    ctx.fillStyle = "#ffe18a";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(player.x, player.y - 25);
-    ctx.lineTo(target.x, target.y);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(target.x, target.y, 17, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-}
-
-function frame(time) {
-  const delta = Math.min((time - previousTime) / 1000 || 0, 0.05);
-  previousTime = time;
-  update(delta);
-  draw();
-  requestAnimationFrame(frame);
-}
-
-$("answerForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const answer = $("answer").value.trim();
-  if (["القمر", "النور", "الضوء"].includes(answer)) {
-    gateOpen = true;
-    puzzleOpen = false;
-    $("dialog").style.display = "none";
-    $("answer").value = "";
-    say("أُجيبت الأحجية! ادخل البوابة للانتقال إلى المرحلة التالية.");
-  } else {
-    $("dialogText").textContent = "إجابة غير صحيحة. أنا أضيء الظلام وأمنح القمر نوره.";
-  }
-});
-
-updateStatus();
-requestAnimationFrame(frame);
+updateHud();requestAnimationFrame(frame);
 </script>
 </body>
 </html>
