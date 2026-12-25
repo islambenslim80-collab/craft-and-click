@@ -58,6 +58,13 @@
     .nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); }
     .nav a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color .2s ease; }
     .nav a:hover { color: var(--brand); }
+    .nav-more { position: relative; flex: none; color: var(--muted); font-size: 15px; }
+    .nav-more > summary { cursor: pointer; list-style: none; }
+    .nav-more > summary::-webkit-details-marker { display: none; }
+    .nav-more > summary::after { margin-inline-start: 5px; content: "⌄"; }
+    .nav-more-menu { position: absolute; z-index: 12; top: calc(100% + 14px); inset-inline-end: 0; width: 235px; max-height: 70vh; overflow-y: auto; display: grid; gap: 3px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+    .nav-more-menu a { padding: 7px 10px; border-radius: 8px; }
+    .nav-more-menu a:hover { background: var(--soft); }
     .header-actions { display: flex; align-items: center; gap: 9px; }
     .theme-toggle, .menu-toggle { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
     .theme-toggle svg, .menu-toggle svg { width: 19px; height: 19px; }
@@ -146,6 +153,64 @@
     .assistant-placeholder { display: grid; flex: 1; min-height: 250px; place-items: center; padding: 24px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); text-align: center; }
     .assistant-placeholder[hidden], .assistant-output[hidden] { display: none; }
     .assistant-output { width: 100%; min-height: 360px; flex: 1; padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: 14px/1.9 "Tajawal", "Noto Sans Arabic", Tahoma, sans-serif; resize: vertical; }
+    .brand-studio { background: var(--surface); }
+    .studio-layout { display: grid; grid-template-columns: 1fr .9fr; gap: 18px; align-items: stretch; }
+    .theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .theme-choice { display: grid; gap: 10px; padding: 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--ink); text-align: start; cursor: pointer; }
+    .theme-choice[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 18%, transparent); }
+    .theme-swatches { display: flex; gap: 7px; }
+    .theme-swatches i { width: 24px; height: 24px; border: 1px solid #0001; border-radius: 50%; }
+    .studio-preview { display: grid; align-content: center; justify-items: center; gap: 13px; min-height: 290px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); text-align: center; }
+    .studio-logo { width: 78px; height: 78px; display: grid; place-items: center; border: 3px solid var(--coral); border-radius: 25px 25px 25px 8px; background: var(--brand); color: var(--bg); font: 800 20px Arial, sans-serif; }
+    :root[data-theme="dark"] .button { color: #101d19; }
+    :root[data-theme="dark"] .button:hover { color: #fff; }
+    .studio-logo.is-animated { animation: logo-float 2.8s ease-in-out infinite; }
+    @keyframes logo-float { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+    .studio-preview h3 { margin: 0; }
+    .studio-preview p { max-width: 360px; margin: 0; color: var(--muted); }
+    .studio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+    .studio-controls .field { flex: 1 1 220px; }
+    .toggle-label { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+    .journey-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .journey-step { min-height: 205px; padding: 17px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .journey-step b { display: grid; width: 34px; height: 34px; place-items: center; margin-bottom: 13px; border-radius: 11px; background: var(--accent); color: var(--brand-deep); }
+    .journey-step h3 { margin-bottom: 7px; font-size: 17px; }
+    .journey-step p { margin: 0; color: var(--muted); font-size: 13px; }
+    .metrics-panel { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px; padding: clamp(19px, 4vw, 32px); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+    .metrics-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; align-content: start; }
+    .metrics-fields .field label { font-size: 12px; }
+    .metrics-fields .field input { min-width: 0; }
+    .metric-results { display: grid; gap: 12px; align-content: start; }
+    .metric-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .metric-tile { padding: 12px; border-radius: 13px; background: var(--soft); }
+    .metric-tile strong { display: block; color: var(--brand); font-size: 21px; }
+    .metric-tile span { color: var(--muted); font-size: 11px; }
+    .donut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .donut-card { display: grid; justify-items: center; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); font-size: 12px; text-align: center; }
+    .metric-donut { width: 92px; height: 92px; position: relative; display: grid; place-items: center; flex: none; border-radius: 50%; background: conic-gradient(var(--brand) var(--metric-angle, 0deg), var(--soft) 0); }
+    .metric-donut::before { position: absolute; width: 69px; height: 69px; border-radius: 50%; background: var(--surface); content: ""; }
+    .metric-donut strong { position: relative; z-index: 1; color: var(--ink); font-size: 14px; }
+    .metric-chart { display: grid; gap: 11px; padding: 15px; border: 1px solid var(--line); border-radius: 14px; }
+    .metric-bar-row { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+    .metric-track { height: 13px; overflow: hidden; border-radius: 99px; background: var(--soft); }
+    .metric-fill { height: 100%; border-radius: inherit; background: var(--brand); transition: width .25s ease; }
+    .metrics-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; }
+    .metrics-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: start; }
+    .metrics-table th, .metrics-table td { padding: 9px 11px; border-bottom: 1px solid var(--line); }
+    .metrics-table th { background: var(--soft); color: var(--muted); }
+    .metrics-table tr:last-child td { border-bottom: 0; }
+    .metric-note, .trust-note { margin: 0; color: var(--muted); font-size: 12px; }
+    .reply-shell { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; padding: clamp(19px, 4vw, 30px); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+    .reply-form, .reply-result { display: grid; align-content: start; gap: 12px; }
+    .reply-result textarea { width: 100%; min-height: 210px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--bg); color: var(--ink); font: inherit; line-height: 1.8; resize: vertical; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .trust-card { padding: 19px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+    .trust-card h3 { margin-bottom: 8px; font-size: 18px; }
+    .trust-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .report-form { display: grid; grid-template-columns: 1fr 1.5fr auto; align-items: end; gap: 12px; margin-top: 15px; padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+    .report-result { grid-column: 1/-1; }
+    .report-result[hidden] { display: none; }
+    .report-result textarea { width: 100%; min-height: 105px; margin: 7px 0; padding: 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); color: var(--ink); font: inherit; }
     .assistant-result-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
     .copyright-note { margin-top: 17px; padding: 14px; border-inline-start: 3px solid var(--coral); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 12px; line-height: 1.8; }
     .copyright-note strong { color: var(--ink); }
@@ -317,6 +382,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
+      .studio-logo.is-animated { animation: none; }
     }
     @media (max-width: 900px) {
       .hero-grid { gap: 24px; }
@@ -324,14 +390,19 @@
       .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .about-band { padding: 32px; }
       .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .journey-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    @media (max-width: 980px) {
+    @media (max-width: 1199px) {
       .menu-toggle { display: grid; }
       .header-actions > .account-button { display: none; }
       .nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 16px 16px; border-bottom: 1px solid var(--line); background: var(--bg); }
       .nav.open { display: grid; }
       .nav a { padding: 11px 5px; border-bottom: 1px solid var(--line); }
       .nav a:last-child { border: 0; }
+      .nav-more { border-bottom: 1px solid var(--line); }
+      .nav-more > summary { padding: 11px 5px; }
+      .nav-more-menu { position: static; width: 100%; max-height: none; overflow: visible; gap: 0; padding: 0 8px 8px; border: 0; border-radius: 0; box-shadow: none; }
+      .nav-more-menu a { padding: 9px 8px; }
       .nav-account { display: block; width: 100%; min-height: 43px; margin-top: 6px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); }
       .language-picker { justify-content: space-between; padding: 10px 5px; border-bottom: 1px solid var(--line); }
       .language-picker select { flex: 1; max-width: 190px; }
@@ -349,6 +420,10 @@
       .nav.open { display: grid; }
       .nav a { padding: 11px 5px; border-bottom: 1px solid var(--line); }
       .nav a:last-child { border: 0; }
+      .nav-more { border-bottom: 1px solid var(--line); }
+      .nav-more > summary { padding: 11px 5px; }
+      .nav-more-menu { position: static; width: 100%; max-height: none; overflow: visible; gap: 0; padding: 0 8px 8px; border: 0; border-radius: 0; box-shadow: none; }
+      .nav-more-menu a { padding: 9px 8px; }
       .hero { padding: 54px 0 38px; }
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
       .hero-copy { font-size: 17px; }
@@ -377,6 +452,12 @@
       .assistant-fields .field-full { grid-column: auto; }
       .assistant-result { min-height: 300px; }
       .assistant-output { min-height: 310px; }
+      .studio-layout, .metrics-panel, .reply-shell { grid-template-columns: 1fr; }
+      .journey-grid { grid-template-columns: 1fr 1fr; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .report-form { grid-template-columns: 1fr; }
+      .report-result { grid-column: auto; }
+      .metric-summary { grid-template-columns: 1fr 1fr 1fr; }
       .article-grid, .course-grid { grid-template-columns: 1fr; }
       .store-grid { grid-template-columns: 1fr; }
       .seller-grid { grid-template-columns: 1fr; }
@@ -404,6 +485,7 @@
       .hero-buttons .button { flex: 1; padding-inline: 12px; font-size: 14px; }
       .services-grid { grid-template-columns: 1fr; }
       .service-card { min-height: 0; }
+      .theme-grid, .journey-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -416,13 +498,23 @@
       </a>
       <nav class="nav" id="navigation" aria-label="التنقل الرئيسي">
         <a href="#services">خدماتنا</a>
-        <a href="#about">من نحن</a>
-        <a href="#assistant">مساعد المحتوى</a>
+        <a href="#brandStudio">استوديو الهوية</a>
         <a href="#store">المتجر</a>
-        <a href="#articles">المقالات</a>
         <a href="#courses">الدورات</a>
-        <a href="#journal">أفكار وإلهام</a>
         <a href="#contact">تواصل معنا</a>
+        <details class="nav-more">
+          <summary>المزيد</summary>
+          <div class="nav-more-menu">
+            <a href="#about">من نحن</a>
+            <a href="#assistant">مساعد المحتوى</a>
+            <a href="#articles">المقالات</a>
+            <a href="#growth">رحلة النمو</a>
+            <a href="#metrics">مؤشراتك</a>
+            <a href="#replyAgent">مساعد الردود</a>
+            <a href="#trust">الأمان والخصوصية</a>
+            <a href="#journal">أفكار وإلهام</a>
+          </div>
+        </details>
         <label class="language-picker" for="languageSelect"><span>لغة المنصة</span>
           <select id="languageSelect" aria-label="اختيار لغة المنصة">
             <option value="ar">العربية</option>
@@ -519,6 +611,37 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section brand-studio" id="brandStudio">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">مساحة الهوية البصرية</p>
+            <h2>جرّب طابعًا يعبّر عن علامتك</h2>
+            <p class="section-desc">بدّل ثيم المنصة، شاهد نموذج الشعار المتحرك، واختبر الألوان قبل اعتماد اتجاهك البصري.</p>
+          </div>
+          <a class="button button-light button-small" href="#contact" data-service="هوية العلامة التجارية">اطلب بناء هويتك</a>
+        </div>
+        <div class="studio-layout">
+          <div>
+            <div class="theme-grid" id="themeChoices" aria-label="ثيمات الهوية"></div>
+            <div class="studio-controls">
+              <div class="field"><label for="studioName">اسم علامتك في المعاينة</label><input id="studioName" maxlength="36" placeholder="مثال: مشروعي الإبداعي"></div>
+              <label class="toggle-label"><input id="motionToggle" type="checkbox"> تفعيل حركة الشعار</label>
+              <button class="button button-small" type="button" id="downloadLogo">تنزيل نموذج شعار SVG</button>
+              <button class="button button-light button-small" type="button" id="resetTheme">استعادة هوية المنصة</button>
+            </div>
+          </div>
+          <div class="studio-preview" aria-live="polite">
+            <div class="studio-logo" id="studioLogo">C&amp;C</div>
+            <h3 id="studioPreviewName">Craft and Click</h3>
+            <p id="studioPreviewText">معاينة شكلية للهوية. اختيار الثيم يغيّر ألوان المنصة على هذا الجهاز.</p>
+            <span id="themeLabel" class="course-level">الثيم: الطبيعة الإبداعية</span>
+          </div>
+        </div>
+        <p class="trust-note">هذه معاينة أولية وليست ملفات شعار أو دليل استخدام جاهزًا. نطوّر الهوية النهائية بعد الاتفاق على الجمهور والقيم والاستخدامات وحقوق الخطوط والصور.</p>
       </div>
     </section>
 
@@ -639,6 +762,119 @@
       </div>
     </section>
 
+    <section class="section" id="growth">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">من البداية إلى نمو قابل للقياس</p>
+            <h2>رحلة مشروعك خطوة بخطوة</h2>
+            <p class="section-desc">لا توجد وصفة تضمن الانتشار؛ نبني أساسًا واضحًا، نختبر المحتوى، ثم نراجع النتائج ونحسّنها.</p>
+          </div>
+          <a class="button button-light button-small" href="#contact" data-service="خطة تسويق ونمو">ناقش خطة مشروعك</a>
+        </div>
+        <div class="journey-grid">
+          <article class="journey-step"><b>01</b><h3>حساب احترافي</h3><p>اسم واضح، وصف يشرح القيمة، وسيلة تواصل، وروابط متسقة مع هدف المشروع.</p></article>
+          <article class="journey-step"><b>02</b><h3>هوية متكاملة</h3><p>شعار وألوان وخطوط وقواعد صور قابلة للتطبيق على المنصات والمواد المطبوعة.</p></article>
+          <article class="journey-step"><b>03</b><h3>محتوى مدروس</h3><p>أعمدة محتوى، منشورات ودوّارات وفيديوهات أصلية، ودعوات تفاعل مناسبة للجمهور.</p></article>
+          <article class="journey-step"><b>04</b><h3>عرض وتسويق</h3><p>خدمة أو منتج واضح، متجر بخطوات شراء معلومة، وتجارب تسويق ضمن ميزانية محددة.</p></article>
+          <article class="journey-step"><b>05</b><h3>قياس وتحسين</h3><p>راجع الوصول والزيارات والاستفسارات والتحويلات على فترات مقارنة متساوية، ثم حسّن.</p></article>
+        </div>
+        <div class="metrics-panel" id="metrics">
+          <div>
+            <h3>لوحة مؤشرات مشروعك</h3>
+            <p class="trust-note">أدخل أرقامك الفعلية من تحليلات حسابك. نحسب التغير والنسب محليًا فقط، بلا متوسطات سوقية أو أرقام مفترضة.</p>
+            <div class="metrics-fields">
+              <div class="field"><label for="followersBefore">المتابعون سابقًا</label><input id="followersBefore" type="number" min="0" value="0"></div>
+              <div class="field"><label for="followersNow">المتابعون الآن</label><input id="followersNow" type="number" min="0" value="0"></div>
+              <div class="field"><label for="reachInput">الوصول خلال الفترة</label><input id="reachInput" type="number" min="0" value="0"></div>
+              <div class="field"><label for="visitsInput">زيارات الملف</label><input id="visitsInput" type="number" min="0" value="0"></div>
+              <div class="field"><label for="leadsInput">استفسارات مؤهلة</label><input id="leadsInput" type="number" min="0" value="0"></div>
+              <div class="field"><label for="periodInput">مدة المقارنة بالأيام</label><input id="periodInput" type="number" min="1" value="30"></div>
+            </div>
+          </div>
+          <div class="metric-results" aria-live="polite">
+            <div class="metric-summary">
+              <div class="metric-tile"><strong id="followerChange">0%</strong><span>تغير المتابعين</span></div>
+              <div class="metric-tile"><strong id="visitRate">0%</strong><span>الزيارات من الوصول</span></div>
+              <div class="metric-tile"><strong id="leadRate">0%</strong><span>الاستفسارات من الزيارات</span></div>
+            </div>
+            <div class="donut-grid">
+              <div class="donut-card"><div class="metric-donut" id="visitsDonut" role="img" aria-label="نسبة الزيارات من الوصول"><strong id="visitsDonutText">0%</strong></div><span>الزيارات من الوصول</span></div>
+              <div class="donut-card"><div class="metric-donut" id="leadsDonut" role="img" aria-label="نسبة الاستفسارات من الزيارات"><strong id="leadsDonutText">0%</strong></div><span>الاستفسارات من الزيارات</span></div>
+            </div>
+            <p class="metric-note" id="metricPeriod">الفترة: 30 يومًا</p>
+            <div class="metric-chart" id="metricChart" role="img" aria-label="مقارنة عدد المتابعين قبل وبعد">
+              <div class="metric-bar-row"><span>سابقًا</span><div class="metric-track"><div class="metric-fill" id="followersBarBefore"></div></div><strong id="followersValueBefore">0</strong></div>
+              <div class="metric-bar-row"><span>حاليًا</span><div class="metric-track"><div class="metric-fill" id="followersBarNow"></div></div><strong id="followersValueNow">0</strong></div>
+            </div>
+            <div class="metrics-table-wrap">
+              <table class="metrics-table">
+                <thead><tr><th scope="col">المؤشر</th><th scope="col">القيمة المدخلة</th></tr></thead>
+                <tbody>
+                  <tr><td>المتابعون سابقًا</td><td id="tableFollowersBefore">0</td></tr>
+                  <tr><td>المتابعون الآن</td><td id="tableFollowersNow">0</td></tr>
+                  <tr><td>الوصول</td><td id="tableReach">0</td></tr>
+                  <tr><td>زيارات الملف</td><td id="tableVisits">0</td></tr>
+                  <tr><td>الاستفسارات المؤهلة</td><td id="tableLeads">0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="metric-note">هذه مؤشرات وصفية من مدخلاتك، وليست إثباتًا أن المحتوى وحده سبب التغير. قارن فترات متساوية وسجّل مصدر كل رقم.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section assistant" id="replyAgent">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">مساعد صياغة الردود التجارية</p>
+            <h2>ردّ مهني، واضح، وقريب من العميل</h2>
+            <p class="section-desc">أدخل رسالة العميل واختر الحالة؛ ستحصل على مسودة تتضمن إجابة وخطوة تالية بلا وعود أو أسعار مخترعة.</p>
+          </div>
+        </div>
+        <div class="reply-shell">
+          <form class="reply-form" id="replyForm">
+            <div class="field"><label for="customerMessage">رسالة العميل</label><textarea id="customerMessage" maxlength="1000" required placeholder="الصق رسالة العميل بعد إزالة أي بيانات خاصة غير لازمة"></textarea></div>
+            <div class="field"><label for="replyKind">نوع الاستفسار</label><select id="replyKind"><option value="service">طلب خدمة أو تفاصيل</option><option value="price">السعر والميزانية</option><option value="hesitation">العميل متردد</option><option value="complaint">ملاحظة أو شكوى</option><option value="collab">تعاون وشراكة</option></select></div>
+            <div class="field"><label for="replyService">الخدمة ذات الصلة</label><select id="replyService"><option>التسويق الرقمي</option><option>الهوية البصرية وتصميم الشعار</option><option>إدارة وصناعة المحتوى</option><option>تصميم الريلز والدوّارات</option><option>إعداد متجر إلكتروني</option><option>كتب ودورات تدريبية</option><option>غير محدد بعد</option></select></div>
+            <button class="button" type="submit">صغ مسودة الرد</button>
+            <p class="trust-note">المساعد يعمل بقوالب محلية ولا يرسل الرد تلقائيًا أو يحلل الرسالة بخدمة ذكاء اصطناعي. راجع المسودة والأسعار والتوفر قبل إرسالها.</p>
+          </form>
+          <div class="reply-result" aria-live="polite">
+            <h3>مسودة قابلة للتعديل</h3>
+            <textarea id="replyOutput" aria-label="مسودة الرد" placeholder="سيظهر الرد المقترح هنا" readonly></textarea>
+            <div class="ready-actions"><button class="button button-small" type="button" id="copyReply">نسخ الرد</button><a class="button button-light button-small" id="sendReply" href="https://www.instagram.com/craft_and_click_arcana_amplify/" target="_blank" rel="noopener noreferrer">فتح قناة التواصل</a></div>
+            <p id="replyStatus" class="trust-note" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trust">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">أمان وخصوصية بشفافية</p>
+            <h2>ما الذي تفعله المنصة الآن؟</h2>
+            <p class="section-desc">نوضح حدود النسخة الحالية بدل إعطاء انطباع زائف بوجود حماية أو إشعارات خلفية.</p>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card"><h3>تنبيهات التسجيل</h3><p>التسجيل الحالي تجريبي ومحلي؛ لا يصل إشعار لصاحب الموقع ولا تُرسل بيانات إلى البريد أو واتساب أو الشبكات الاجتماعية.</p></article>
+          <article class="trust-card"><h3>مكافحة إساءة الاستخدام</h3><p>لا يوجد خادم للتحقق من الحسابات أو تحديد المعدلات أو استقبال البلاغات. لا تُدخل معلومات حساسة، وأرسل البلاغ يدويًا من قناة التواصل.</p></article>
+          <article class="trust-card"><h3>قبل إطلاق الحسابات الحقيقية</h3><p>يلزم خادم موثوق، تخزين مشفر، تحقق بريد، حماية من المحاولات الآلية، صلاحيات وإشراف، سياسة خصوصية، وربط إشعارات بموافقة المستخدم.</p></article>
+        </div>
+        <form class="report-form" id="reportForm">
+          <div class="field"><label for="reportType">نوع البلاغ</label><select id="reportType"><option>محتوى ينتهك الحقوق</option><option>انتحال أو حساب مشبوه</option><option>محتوى مسيء</option><option>مشكلة خصوصية</option></select></div>
+          <div class="field"><label for="reportDetails">تفاصيل مختصرة ورابط عام إن وجد</label><input id="reportDetails" maxlength="500" required placeholder="لا تضع كلمات مرور أو بيانات مالية أو معلومات خاصة"></div>
+          <button class="button button-small" type="submit">جهّز بلاغًا للتواصل</button>
+          <div class="report-result" id="reportResult" hidden><p id="reportStatus" class="trust-note">راجع نص البلاغ ثم أرسله بنفسك.</p><textarea id="reportOutput" aria-label="نص البلاغ" readonly></textarea><button class="button button-small" type="button" id="copyReport">نسخ البلاغ</button><a class="button button-light button-small" id="sendReport" href="https://www.instagram.com/craft_and_click_arcana_amplify/" target="_blank" rel="noopener noreferrer">فتح إنستغرام لإرسال البلاغ</a></div>
+        </form>
+      </div>
+    </section>
+
     <section class="section journal" id="journal">
       <div class="container">
         <div class="section-heading reveal">
@@ -692,7 +928,7 @@
             <div class="field"><label for="contactName">اسمك</label><input id="contactName" name="name" autocomplete="name" placeholder="كيف نناديك؟" required></div>
             <div class="field"><label for="contactType">كيف نقدر نساعدك؟</label>
               <select id="contactType" name="type">
-                <option>استفسار عام</option><option>تصميم المنشورات</option><option>صناعة الريلز</option><option>هوية العلامة التجارية</option><option>إدارة المحتوى</option><option>اقتراح فكرة للمحتوى</option>
+                <option>استفسار عام</option><option>تصميم المنشورات</option><option>صناعة الريلز</option><option>هوية العلامة التجارية</option><option>هوية علامتك</option><option>إدارة المحتوى</option><option>محتوى صفحاتك</option><option>اقتراح فكرة للمحتوى</option><option>التسويق الرقمي</option><option>إعداد متجر إلكتروني</option><option>كتب وأدلة تسويقية</option><option>دورات وتدريب</option><option>تهيئة الحسابات المهنية</option><option>خطة تسويق ونمو</option>
               </select>
             </div>
             <div class="field"><label for="contactMessage">رسالتك</label><textarea id="contactMessage" name="message" placeholder="اكتب لنا نبذة عن فكرتك أو احتياجك..." required></textarea></div>
@@ -754,7 +990,7 @@
       <div class="field"><label for="signupName">الاسم الكامل</label><input id="signupName" autocomplete="name" maxlength="100" required></div>
       <div class="field"><label for="signupEmail">البريد الإلكتروني</label><input id="signupEmail" type="email" autocomplete="email" required></div>
       <div class="field"><label for="signupPassword">كلمة مرور جديدة</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="6" required></div>
-      <p class="auth-note">لا تنشئ كلمة مرور مستخدمة في مواقعك الأخرى؛ حساب هذه النسخة تجريبي ومحلي ولا يزامن مع خادم.</p>
+      <p class="auth-note">الحساب تجريبي ومحلي؛ لا نرسل إشعار تسجيل ولا نزامن بياناتك. لا تستخدم كلمة مرورك الحقيقية هنا.</p>
       <button class="button" type="submit">إنشاء حساب</button>
     </form>
   </dialog>
@@ -795,8 +1031,20 @@
       { icon: "design", title: "تصميم المنشورات", description: "تصاميم ثابتة وكاروسيل بهوية متناسقة تخلي محتواك واضحًا ولافتًا." },
       { icon: "reel", title: "صناعة الريلز", description: "أفكار وسيناريوهات قصيرة تشدّ الانتباه وتوصل رسالتك بسرعة." },
       { icon: "identity", title: "هوية علامتك", description: "ألوان وخطوط واتجاه بصري يعكس شخصية مشروعك ويخلّيه مميزًا." },
-      { icon: "content", title: "محتوى صفحاتك", description: "أفكار وخطة نشر عملية تساعد صفحاتك تحافظ على حضورها ونموّها." }
+      { icon: "content", title: "محتوى صفحاتك", description: "أفكار وخطة نشر عملية تساعد صفحاتك تحافظ على حضورها ونموّها." },
+      { icon: "strategy", title: "التسويق الرقمي", description: "بحث الجمهور، تحديد العرض، تخطيط الحملات، ومراجعة النتائج بمؤشرات واضحة." },
+      { icon: "commerce", title: "إعداد متجر إلكتروني", description: "تنظيم المنتجات والصفحات ورحلة الطلب وتجربة العميل، مع توضيح متطلبات الدفع والشحن." },
+      { icon: "books", title: "كتب وأدلة تسويقية", description: "مواد تطبيقية لتنظيم المحتوى، إطلاق الحملات، وفهم أساسيات التسويق للمشروعات الصغيرة." },
+      { icon: "training", title: "دورات وتدريب", description: "مسارات مبسطة وتدريب عملي في التسويق وصناعة المحتوى والتجارة الإلكترونية." },
+      { icon: "profile", title: "تهيئة الحسابات المهنية", description: "تحسين الوصف والصورة والروابط والرسائل المثبتة بما ينسجم مع هوية العلامة." }
     ];
+
+    const BRAND_THEMES = {
+      garden: { label: "الطبيعة الإبداعية", colors: ["#f7f6f1", "#215a4d", "#d7ef83", "#ee8c6d"], light: ["#f7f6f1", "#fffefa", "#193c35", "#6d7c72", "#215a4d", "#163f36", "#d7ef83", "#ee8c6d", "#e4e7dc", "#eef2e6"], dark: ["#101d19", "#182923", "#edf3e9", "#adbaae", "#a7cc9b", "#d7ef83", "#d7ef83", "#f09a7c", "#30443a", "#24372d"] },
+      studio: { label: "استوديو تحريري", colors: ["#f5f0e8", "#57433b", "#d8b69d", "#bc6b52"], light: ["#f5f0e8", "#fffdf9", "#342c27", "#786d64", "#57433b", "#40312c", "#d8b69d", "#bc6b52", "#e7ddd2", "#f0e8df"], dark: ["#211d1a", "#2b2521", "#f2e9df", "#bcb0a5", "#d8b69d", "#eed0b5", "#eed0b5", "#ee9c7b", "#473c35", "#382f29"] },
+      ocean: { label: "أفق رقمي", colors: ["#edf4f7", "#176575", "#9ee4d7", "#ef936e"], light: ["#edf4f7", "#fbfeff", "#153943", "#667d84", "#176575", "#104c59", "#9ee4d7", "#ef936e", "#d7e5e9", "#e5f0f2"], dark: ["#101f24", "#192c32", "#e7f5f7", "#a6c1c7", "#76d5cb", "#a8eee2", "#a8eee2", "#ff9c76", "#304a51", "#22383f"] },
+      plum: { label: "إبداع بنفسجي", colors: ["#f4f0f8", "#63477d", "#d8b8ee", "#e99283"], light: ["#f4f0f8", "#fffaff", "#382b45", "#786d82", "#63477d", "#4b3561", "#d8b8ee", "#e99283", "#e5ddec", "#eee8f4"], dark: ["#1d1722", "#2a2031", "#f5edf9", "#b9a9c4", "#c79be6", "#e2c8f4", "#e2c8f4", "#f2a194", "#44364d", "#33283b"] }
+    };
 
     const POSTS = [
       { category: "تسويق", title: "لماذا يمرّ الناس على منشورك دون توقف؟", insight: "المشكلة غالبًا ليست في التصميم، بل في أول سطر.", tip: "ابدأ بسؤال يمسّ مشكلة حقيقية لجمهورك، ثم قدّم الحل.", color: "coral" },
@@ -1068,6 +1316,12 @@
     const TRANSLATIONS = {
       "خدماتنا": ["Our services", "Nos services", "Servicios", "Serviços", "Unsere Leistungen", "Hizmetlerimiz", "我们的服务", "हमारी सेवाएँ"],
       "من نحن": ["About us", "À propos", "Sobre nosotros", "Sobre nós", "Über uns", "Hakkımızda", "关于我们", "हमारे बारे में"],
+      "استوديو الهوية": ["Brand studio", "Studio de marque", "Estudio de marca", "Estúdio de marca", "Markenstudio", "Marka stüdyosu", "品牌工作室", "ब्रांड स्टूडियो"],
+      "رحلة النمو": ["Growth journey", "Parcours de croissance", "Ruta de crecimiento", "Jornada de crescimento", "Wachstumsreise", "Büyüme yolculuğu", "成长之路", "विकास यात्रा"],
+      "مؤشراتك": ["Your metrics", "Vos indicateurs", "Tus métricas", "Suas métricas", "Ihre Kennzahlen", "Metrikleriniz", "您的指标", "आपके मेट्रिक्स"],
+      "مساعد الردود": ["Reply assistant", "Assistant de réponse", "Asistente de respuestas", "Assistente de respostas", "Antwortassistent", "Yanıt asistanı", "回复助手", "जवाब सहायक"],
+      "الأمان والخصوصية": ["Safety & privacy", "Sécurité et confidentialité", "Seguridad y privacidad", "Segurança e privacidade", "Sicherheit & Datenschutz", "Güvenlik ve gizlilik", "安全与隐私", "सुरक्षा और गोपनीयता"],
+      "المزيد": ["More", "Plus", "Más", "Mais", "Mehr", "Daha fazla", "更多", "और"],
       "مساعد المحتوى": ["Content assistant", "Assistant de contenu", "Asistente de contenido", "Assistente de conteúdo", "Content-Assistent", "İçerik asistanı", "内容助手", "सामग्री सहायक"],
       "المتجر": ["Shop", "Boutique", "Tienda", "Loja", "Shop", "Mağaza", "商店", "दुकान"],
       "المقالات": ["Articles", "Articles", "Artículos", "Artigos", "Artikel", "Makaleler", "文章", "लेख"],
@@ -1279,7 +1533,12 @@
       design: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m14.8 6.2 3 3"/></svg>',
       reel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4 12 10M14 4l5 6M3 10h18"/><path d="m10 13 5 3-5 3z" fill="currentColor" stroke="none"/></svg>',
       identity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12l-8.5 3"/></svg>',
-      content: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>'
+      content: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>',
+      strategy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg>',
+      commerce: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>',
+      books: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8"/></svg>',
+      training: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5m4-2v7"/></svg>',
+      profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M19 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>'
     };
 
     const POST_ICONS = {
@@ -1452,6 +1711,7 @@
 
     function renderServices() {
       const grid = $("#serviceGrid");
+      grid.replaceChildren();
       SERVICES.forEach((service, index) => {
         const card = element("article", "service-card reveal");
         const icon = element("span", "service-icon");
@@ -1468,6 +1728,129 @@
         grid.append(card);
         card.style.transitionDelay = `${index * 45}ms`;
       });
+    }
+
+    function applyBrandTheme(themeName, dark = document.documentElement.dataset.theme === "dark") {
+      const theme = BRAND_THEMES[themeName] || BRAND_THEMES.garden;
+      const root = document.documentElement;
+      const names = ["--bg", "--surface", "--ink", "--muted", "--brand", "--brand-deep", "--accent", "--coral", "--line", "--soft"];
+      theme[dark ? "dark" : "light"].forEach((value, index) => root.style.setProperty(names[index], value));
+      $("#themeLabel").textContent = `الثيم: ${theme.label}`;
+      $("#themeChoices").querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === themeName)));
+    }
+
+    function renderBrandThemes() {
+      const choices = $("#themeChoices");
+      Object.entries(BRAND_THEMES).forEach(([key, theme]) => {
+        const button = element("button", "theme-choice");
+        button.type = "button";
+        button.dataset.themeChoice = key;
+        button.setAttribute("aria-pressed", String((saved.brandTheme || "garden") === key));
+        button.append(element("strong", "", theme.label));
+        const swatches = element("span", "theme-swatches");
+        theme.colors.forEach(color => {
+          const swatch = element("i");
+          swatch.style.backgroundColor = color;
+          swatch.setAttribute("aria-hidden", "true");
+          swatches.append(swatch);
+        });
+        button.append(swatches);
+        button.addEventListener("click", () => {
+          saved.brandTheme = key;
+          storage.write(saved);
+          applyBrandTheme(key);
+        });
+        choices.append(button);
+      });
+      const name = saved.studioName || "";
+      $("#studioName").value = name;
+      updateStudioPreview(name);
+      $("#motionToggle").checked = Boolean(saved.logoMotion);
+      $("#studioLogo").classList.toggle("is-animated", Boolean(saved.logoMotion));
+    }
+
+    function updateStudioPreview(name) {
+      const label = name.trim() || "Craft and Click";
+      const words = label.split(/\s+/).filter(Boolean);
+      const mark = words.length > 1
+        ? words.slice(0, 2).map(word => [...word][0]).join("")
+        : [...label].filter(char => /[\p{L}\p{N}]/u.test(char)).slice(0, 2).join("");
+      $("#studioPreviewName").textContent = label;
+      $("#studioLogo").textContent = (mark || "C&C").toLocaleUpperCase();
+    }
+
+    function brandLogoSvg() {
+      const xml = value => value.replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&apos;"
+      })[character]);
+      const rootStyle = getComputedStyle(document.documentElement);
+      const label = $("#studioPreviewName").textContent;
+      const mark = $("#studioLogo").textContent;
+      const direction = LANGUAGES[activeLanguage]?.direction || "rtl";
+      const background = rootStyle.getPropertyValue("--bg").trim();
+      const brand = rootStyle.getPropertyValue("--brand").trim();
+      const accent = rootStyle.getPropertyValue("--coral").trim();
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="170" viewBox="0 0 420 170" role="img" aria-labelledby="title"><title id="title">${xml(label)} — نموذج شعار أولي</title><rect x="158" y="12" width="104" height="104" rx="30" fill="${brand}" stroke="${accent}" stroke-width="5"/><text x="210" y="70" dominant-baseline="middle" text-anchor="middle" fill="${background}" font-family="Tahoma,Arial,sans-serif" font-size="29" font-weight="700">${xml(mark)}</text><text x="210" y="150" text-anchor="middle" direction="${direction}" fill="${brand}" font-family="Tahoma,Arial,sans-serif" font-size="22" font-weight="700">${xml(label)}</text></svg>`;
+    }
+
+    function updateMetrics() {
+      const value = selector => {
+        const parsed = Number($(selector).value);
+        return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+      };
+      const before = value("#followersBefore");
+      const now = value("#followersNow");
+      const reach = value("#reachInput");
+      const visits = value("#visitsInput");
+      const leads = value("#leadsInput");
+      const period = Math.max(1, Math.floor(value("#periodInput")));
+      const growth = before > 0 ? `${(((now - before) / before) * 100).toFixed(1)}%` : now > 0 ? "جديد" : "0%";
+      $("#followerChange").textContent = growth;
+      $("#visitRate").textContent = `${(reach ? visits / reach * 100 : 0).toFixed(1)}%`;
+      $("#leadRate").textContent = `${(visits ? leads / visits * 100 : 0).toFixed(1)}%`;
+      const visitRate = reach ? visits / reach * 100 : 0;
+      const leadRate = visits ? leads / visits * 100 : 0;
+      [["#visitsDonut", "#visitsDonutText", visitRate], ["#leadsDonut", "#leadsDonutText", leadRate]].forEach(([donutSelector, textSelector, rate]) => {
+        $(donutSelector).style.setProperty("--metric-angle", `${Math.min(rate, 100) * 3.6}deg`);
+        $(donutSelector).setAttribute("aria-label", `${rate.toFixed(1)}%`);
+        $(textSelector).textContent = `${rate.toFixed(1)}%`;
+      });
+      const maxFollowers = Math.max(before, now, 1);
+      $("#followersBarBefore").style.width = `${before / maxFollowers * 100}%`;
+      $("#followersBarNow").style.width = `${now / maxFollowers * 100}%`;
+      $("#followersValueBefore").textContent = before.toLocaleString(activeLanguage);
+      $("#followersValueNow").textContent = now.toLocaleString(activeLanguage);
+      $("#tableFollowersBefore").textContent = before.toLocaleString(activeLanguage);
+      $("#tableFollowersNow").textContent = now.toLocaleString(activeLanguage);
+      $("#tableReach").textContent = reach.toLocaleString(activeLanguage);
+      $("#tableVisits").textContent = visits.toLocaleString(activeLanguage);
+      $("#tableLeads").textContent = leads.toLocaleString(activeLanguage);
+      $("#metricPeriod").textContent = `مدة المقارنة: ${period.toLocaleString(activeLanguage)} يومًا`;
+      $("#metricChart").setAttribute("aria-label", `مقارنة المتابعين: سابقًا ${before}، حاليًا ${now}`);
+    }
+
+    function makeCustomerReply(kind, service) {
+      const greetings = "أهلًا وسهلًا، شكرًا لتواصلك وثقتك بـ Craft and Click.";
+      const context = `بخصوص ${service}،`;
+      const replies = {
+        service: `${greetings}\n${context} يسعدنا نفهم هدف مشروعك والجمهور الذي تريد الوصول إليه، ثم نقترح نطاق عمل مناسبًا.\nما النتيجة الأهم لك حاليًا، وما الموعد التقريبي الذي تستهدفه؟\n\nبعد استلام التفاصيل نراجعها ونوضح لك الخطوات والتكلفة والمدة قبل بدء أي عمل.`,
+        price: `${greetings}\n${context} تختلف التكلفة بحسب نطاق العمل وعدد المواد والمدة والملفات المطلوبة، ولا نريد إعطاء رقم غير دقيق قبل فهم التفاصيل.\nأرسل لنا المطلوب والميزانية التقريبية إن رغبت، وسنعد عرضًا واضحًا يشمل ما يتضمنه العمل وأي تكاليف إضافية.\n\nلن نبدأ تنفيذًا أو نطلب دفعًا قبل موافقتك على التفاصيل.`,
+        hesitation: `${greetings}\nمن حقك أخذ وقتك ومقارنة الخيارات. يمكننا البدء بخطوة صغيرة محددة بدل الالتزام بحزمة كبيرة.\nما أكثر نقطة تحتاج إلى توضيح قبل اتخاذ القرار؟ سنجيب عنها بوضوح، دون ضغط أو وعود بنتائج مضمونة.`,
+        complaint: `${greetings}\nنأسف لأن تجربتك لم تكن كما توقعت، ونقدّر تنبيهك لنا. سنراجع الأمر بهدوء ونحاول الوصول إلى حل مناسب.\nإذا أمكن، أرسل رقم الطلب أو تاريخ التواصل ووصف المشكلة دون مشاركة كلمة مرور أو بيانات مالية.\n\nسنؤكد استلام الملاحظة ونوضح لك الخطوة التالية بعد مراجعتها.`,
+        collab: `${greetings}\nشكرًا على اقتراح التعاون. يسعدنا الاطلاع على الفكرة ومدى توافقها مع جمهور الطرفين.\nأرسل نبذة عن الجهة، هدف التعاون، الأدوار المقترحة، والموعد المتوقع، وسنراجعها ونعود إليك بخطوة واضحة.`
+      };
+      return replies[kind] || replies.service;
+    }
+
+    async function copyText(textarea, status, successMessage) {
+      try {
+        await navigator.clipboard.writeText(textarea.value);
+        status.textContent = successMessage;
+      } catch (error) {
+        textarea.focus();
+        textarea.select();
+        status.textContent = "تم تحديد النص؛ انسخه يدويًا.";
+      }
     }
 
     function renderFilters() {
@@ -1543,6 +1926,7 @@
       $("#themeToggle").innerHTML = isDark
         ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20.5 15.3A8.5 8.5 0 0 1 8.7 3.5 8.5 8.5 0 1 0 20.5 15.3Z"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+      applyBrandTheme(saved.brandTheme || "garden", isDark);
     }
 
     let activeArticleCategory = "الكل";
@@ -1959,6 +2343,8 @@
     }
 
     renderServices();
+    renderBrandThemes();
+    applyBrandTheme(saved.brandTheme || "garden", saved.theme === "dark");
     renderFilters();
     renderPosts();
     renderArticleFilters();
@@ -2048,6 +2434,61 @@
       storage.write(saved);
       setTheme(next);
     });
+    $("#studioName").addEventListener("input", event => {
+      saved.studioName = event.currentTarget.value.slice(0, 36);
+      storage.write(saved);
+      updateStudioPreview(event.currentTarget.value);
+    });
+    $("#motionToggle").addEventListener("change", event => {
+      saved.logoMotion = event.currentTarget.checked;
+      storage.write(saved);
+      $("#studioLogo").classList.toggle("is-animated", saved.logoMotion);
+    });
+    $("#downloadLogo").addEventListener("click", () => {
+      const file = new Blob([brandLogoSvg()], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(file);
+      const link = element("a");
+      link.href = url;
+      link.download = "craft-and-click-brand-preview.svg";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    $("#resetTheme").addEventListener("click", () => {
+      saved.brandTheme = "garden";
+      saved.studioName = "";
+      saved.logoMotion = false;
+      storage.write(saved);
+      $("#studioName").value = "";
+      $("#motionToggle").checked = false;
+      $("#studioLogo").classList.remove("is-animated");
+      applyBrandTheme("garden");
+      updateStudioPreview("");
+    });
+    $("#metrics").querySelectorAll("input").forEach(input => input.addEventListener("input", updateMetrics));
+    updateMetrics();
+    $("#replyForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!event.currentTarget.reportValidity()) return;
+      const response = makeCustomerReply($("#replyKind").value, $("#replyService").value);
+      $("#replyOutput").value = response;
+      $("#replyStatus").textContent = "مسودة جاهزة. تحقّق من التفاصيل والأسعار والتوفر قبل إرسالها.";
+      $("#sendReply").href = SETTINGS.whatsapp
+        ? `https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent(response)}`
+        : SETTINGS.instagramMessage;
+    });
+    $("#copyReply").addEventListener("click", () => copyText($("#replyOutput"), $("#replyStatus"), "تم نسخ مسودة الرد."));
+    $("#reportForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!event.currentTarget.reportValidity()) return;
+      const report = `بلاغ للمنصة\nالنوع: ${$("#reportType").value}\nالتفاصيل والرابط العام: ${$("#reportDetails").value.trim()}\n\nلا يتضمن البلاغ بيانات دخول أو معلومات مالية.`;
+      $("#reportOutput").value = report;
+      $("#reportResult").hidden = false;
+      $("#reportStatus").textContent = "لم يُرسل البلاغ تلقائيًا. انسخه ثم أرسله عبر قناة التواصل.";
+      $("#sendReport").href = SETTINGS.whatsapp
+        ? `https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent(report)}`
+        : SETTINGS.instagramMessage;
+    });
+    $("#copyReport").addEventListener("click", () => copyText($("#reportOutput"), $("#reportStatus"), "تم نسخ البلاغ. أرسله بنفسك عبر قناة التواصل."));
 
     $("#menuToggle").addEventListener("click", () => {
       const isOpen = $("#menuToggle").getAttribute("aria-expanded") === "true";
